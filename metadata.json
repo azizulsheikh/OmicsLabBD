@@ -1,6 +1,6 @@
 {
-  "name": "OmicLab-BD - Online Education Platform",
-  "description": "Modern e-learning platform inspired by StatX Academy with live course catalog, interactive course details, and zero-config course admin management.",
+  "name": "OmicsLab-BD - Computational Biology & Bioinformatics Platform",
+  "description": "OmicsLab-BD (From Data to Discovery) — hands-on bioinformatics training cohorts, computational drug discovery & genomics research, and peer-reviewed publications.",
   "requestFramePermissions": [],
   "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
 }

@@ -5,7 +5,7 @@
 
 import React, { useState, useEffect } from 'react';
 import { Course, Publication } from './types/course';
-import { CourseAPI } from './services/api';
+import { CourseAPI, FALLBACK_COURSES, PublicationAPI } from './services/api';
 import { INITIAL_PUBLICATIONS } from './data/publicationsData';
 import { Navbar } from './components/Navbar';
 import { Hero } from './components/Hero';
@@ -29,6 +29,7 @@ import { AdminPanel, AdminSection } from './components/AdminPanel';
 import { PublicationModal } from './components/PublicationModal';
 import { EnrollModal } from './components/EnrollModal';
 import { AuthModal } from './components/AuthModal';
+import { WhatsAppWidget } from './components/WhatsAppWidget';
 
 function parseAdminSectionFromPath(path: string): AdminSection {
   if (path.startsWith('/admin/courses')) return 'courses';
@@ -38,13 +39,82 @@ function parseAdminSectionFromPath(path: string): AdminSection {
   return 'dashboard';
 }
 
+interface ResolvedRoute {
+  view: string;
+  adminSection?: AdminSection;
+  courseId?: string;
+  publicationId?: string;
+}
+
+function normalizePathname(pathname: string): string {
+  if (!pathname) return '/';
+  const trimmed = pathname.replace(/\/+$/, '');
+  return trimmed || '/';
+}
+
+function resolveRouteFromPathname(pathname: string): ResolvedRoute {
+  const path = normalizePathname(pathname);
+
+  if (path === '/admin' || path.startsWith('/admin/')) {
+    return {
+      view: 'admin',
+      adminSection: parseAdminSectionFromPath(path)
+    };
+  }
+
+  if (path === '/courses') {
+    return { view: 'courses' };
+  }
+
+  if (path.startsWith('/courses/')) {
+    const courseId = decodeURIComponent(path.slice('/courses/'.length)).trim();
+    if (courseId) {
+      return { view: 'course-detail', courseId };
+    }
+    return { view: 'courses' };
+  }
+
+  if (path === '/publications') {
+    return { view: 'publications' };
+  }
+
+  if (path.startsWith('/publications/')) {
+    const publicationId = decodeURIComponent(path.slice('/publications/'.length)).trim();
+    return {
+      view: 'publications',
+      publicationId: publicationId || undefined
+    };
+  }
+
+  if (path === '/research' || path === '/research-team' || path.startsWith('/research/') || path.startsWith('/research-team/')) {
+    return { view: 'research-team' };
+  }
+
+  if (path === '/community' || path.startsWith('/community/')) {
+    return { view: 'community' };
+  }
+
+  if (path === '/about' || path === '/about-us' || path.startsWith('/about/') || path.startsWith('/about-us/')) {
+    return { view: 'about-us' };
+  }
+
+  return { view: 'home' };
+}
+
 export default function App() {
-  const [courses, setCourses] = useState<Course[]>([]);
-  const [isLoading, setIsLoading] = useState<boolean>(true);
-  const [currentView, setCurrentView] = useState<string>('home');
-  const [adminSection, setAdminSection] = useState<AdminSection>('dashboard');
+  const initialRoute = resolveRouteFromPathname(window.location.pathname);
+  const initialSelectedCourse =
+    initialRoute.view === 'course-detail' && initialRoute.courseId
+      ? FALLBACK_COURSES.find((c) => c.id === initialRoute.courseId) || null
+      : null;
+
+  const [courses, setCourses] = useState<Course[]>(FALLBACK_COURSES);
+  const [publications, setPublications] = useState<Publication[]>(INITIAL_PUBLICATIONS);
+  const [isLoading, setIsLoading] = useState<boolean>(false);
+  const [currentView, setCurrentView] = useState<string>(initialRoute.view);
+  const [adminSection, setAdminSection] = useState<AdminSection>(initialRoute.adminSection ?? 'dashboard');
   const [subViewParam, setSubViewParam] = useState<string | undefined>(undefined);
-  const [selectedCourse, setSelectedCourse] = useState<Course | null>(null);
+  const [selectedCourse, setSelectedCourse] = useState<Course | null>(initialSelectedCourse);
   const [enrollCourse, setEnrollCourse] = useState<Course | null>(null);
   const [selectedPublication, setSelectedPublication] = useState<Publication | null>(null);
   const [authModal, setAuthModal] = useState<{ isOpen: boolean; mode: 'login' | 'register' }>({
@@ -52,79 +122,107 @@ export default function App() {
     mode: 'login'
   });
 
-  // Load courses on mount & check URL routing
-  useEffect(() => {
-    async function loadData() {
-      setIsLoading(true);
-      try {
-        const data = await CourseAPI.getCourses();
-        setCourses(data);
+  const coursesRef = React.useRef<Course[]>(courses);
+  const publicationsRef = React.useRef<Publication[]>(publications);
+  coursesRef.current = courses;
+  publicationsRef.current = publications;
 
-        // Check URL pathname for direct route
-        const path = window.location.pathname;
-        if (path.startsWith('/admin')) {
-          setCurrentView('admin');
-          setAdminSection(parseAdminSectionFromPath(path));
-        } else if (path.startsWith('/courses/')) {
-          const courseId = path.replace('/courses/', '').trim();
-          const found = data.find((c) => c.id === courseId);
+  // Load courses & publications on mount & resolve detail routes
+  useEffect(() => {
+    let isMounted = true;
+
+    async function loadData() {
+      try {
+        const [data, pubsData] = await Promise.all([
+          CourseAPI.getCourses().catch(() => FALLBACK_COURSES),
+          PublicationAPI.getPublications().catch(() => INITIAL_PUBLICATIONS)
+        ]);
+        if (!isMounted) return;
+
+        const activeCourses = Array.isArray(data) && data.length > 0 ? data : FALLBACK_COURSES;
+        setCourses(activeCourses);
+        const activePubs = pubsData && pubsData.length > 0 ? pubsData : INITIAL_PUBLICATIONS;
+        setPublications(activePubs);
+
+        // Resolve any direct detail route (e.g. /courses/:id or /publications/:id)
+        const currentRoute = resolveRouteFromPathname(window.location.pathname);
+        if (currentRoute.view === 'course-detail' && currentRoute.courseId) {
+          const found = activeCourses.find((c) => c.id === currentRoute.courseId);
           if (found) {
             setSelectedCourse(found);
             setCurrentView('course-detail');
           } else {
+            setSelectedCourse(null);
             setCurrentView('courses');
           }
-        } else if (path.startsWith('/courses')) {
-          setCurrentView('courses');
-        } else if (path.startsWith('/community')) {
-          setCurrentView('community');
-        } else if (path.startsWith('/research-team')) {
-          setCurrentView('research-team');
-        } else if (path.startsWith('/publications')) {
-          setCurrentView('publications');
-        } else if (path.startsWith('/about-us')) {
-          setCurrentView('about-us');
+        } else if (currentRoute.view === 'publications' && currentRoute.publicationId) {
+          const foundPub = activePubs.find((p) => p.id === currentRoute.publicationId);
+          if (foundPub) {
+            setSelectedPublication(foundPub);
+          }
         }
       } catch (err) {
         console.error('Failed to load courses:', err);
+        if (!isMounted) return;
+        setCourses((prev) => (prev.length > 0 ? prev : FALLBACK_COURSES));
+        const currentRoute = resolveRouteFromPathname(window.location.pathname);
+        if (currentRoute.view === 'course-detail') {
+          const fallbackFound = FALLBACK_COURSES.find((c) => c.id === currentRoute.courseId);
+          if (fallbackFound) {
+            setSelectedCourse(fallbackFound);
+          } else {
+            setCurrentView('courses');
+          }
+        }
       } finally {
-        setIsLoading(false);
+        if (isMounted) {
+          setIsLoading(false);
+        }
       }
     }
     loadData();
 
     // Listen to browser back/forward buttons
     const handlePopState = () => {
-      const path = window.location.pathname;
-      if (path.startsWith('/admin')) {
+      const route = resolveRouteFromPathname(window.location.pathname);
+      setSubViewParam(undefined);
+
+      if (route.view === 'admin') {
         setCurrentView('admin');
-        setAdminSection(parseAdminSectionFromPath(path));
-      } else if (path.startsWith('/courses/')) {
-        const courseId = path.replace('/courses/', '').trim();
-        const found = courses.find((c) => c.id === courseId);
+        setAdminSection(route.adminSection ?? 'dashboard');
+        setSelectedCourse(null);
+        setSelectedPublication(null);
+      } else if (route.view === 'course-detail' && route.courseId) {
+        const found = coursesRef.current.find((c) => c.id === route.courseId);
         if (found) {
           setSelectedCourse(found);
           setCurrentView('course-detail');
         } else {
+          setSelectedCourse(null);
           setCurrentView('courses');
         }
-      } else if (path.startsWith('/courses')) {
-        setCurrentView('courses');
-      } else if (path.startsWith('/community')) {
-        setCurrentView('community');
-      } else if (path.startsWith('/research-team')) {
-        setCurrentView('research-team');
-      } else if (path.startsWith('/publications')) {
+        setSelectedPublication(null);
+      } else if (route.view === 'publications') {
         setCurrentView('publications');
-      } else if (path.startsWith('/about-us')) {
-        setCurrentView('about-us');
+        setSelectedCourse(null);
+        if (route.publicationId) {
+          const foundPub = publicationsRef.current.find((p) => p.id === route.publicationId);
+          setSelectedPublication(foundPub ?? null);
+        } else {
+          setSelectedPublication(null);
+        }
       } else {
-        setCurrentView('home');
+        setCurrentView(route.view);
+        setSelectedCourse(null);
+        setSelectedPublication(null);
       }
     };
 
     window.addEventListener('popstate', handlePopState);
-    return () => window.removeEventListener('popstate', handlePopState);
+    return () => {
+      isMounted = false;
+      window.removeEventListener('popstate', handlePopState);
+    };
   }, []);
 
   // Sync route changes to browser history
@@ -242,7 +340,7 @@ export default function App() {
 
             {/* Section F: Latest Publications Grid */}
             <LatestPublicationsSection
-              publications={INITIAL_PUBLICATIONS}
+              publications={publications}
               onSelectPublication={(pub) => setSelectedPublication(pub)}
               onViewAllPublications={() => navigateTo('publications')}
             />
@@ -269,6 +367,11 @@ export default function App() {
             onEnroll={(course) => setEnrollCourse(course)}
           />
         )}
+        {currentView === 'course-detail' && !selectedCourse && (
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-24 text-center text-slate-500 text-sm">
+            Loading course details...
+          </div>
+        )}
 
         {/* VIEW 4: COMMUNITY (Strict order: 1. Admin [Founder, Co-Founder, IT] -> 2. Instructors -> 3. Students) */}
         {currentView === 'community' && (
@@ -291,6 +394,7 @@ export default function App() {
         {/* VIEW 6: PUBLICATIONS (Published, Under Review, Submitted) */}
         {currentView === 'publications' && (
           <PublicationsView
+            publications={publications}
             onBack={() => navigateTo('home')}
             initialStatusFilter={subViewParam}
             onSelectPublication={(pub) => setSelectedPublication(pub)}
@@ -310,6 +414,8 @@ export default function App() {
         {currentView === 'admin' && (
           <AdminPanel
             courses={courses}
+            publications={publications}
+            onPublicationsChange={setPublications}
             activeSection={adminSection}
             onNavigateSection={handleAdminSectionNavigate}
             onAddCourse={handleAddCourse}
@@ -348,11 +454,15 @@ export default function App() {
       <AuthModal
         isOpen={authModal.isOpen}
         initialMode={authModal.mode}
+        courses={courses}
         onClose={() => setAuthModal({ ...authModal, isOpen: false })}
         onSuccess={(email) => {
           console.log(`User authenticated: ${email}`);
         }}
       />
+
+      {/* Floating WhatsApp Contact Button */}
+      {currentView !== 'admin' && <WhatsAppWidget />}
 
     </div>
   );

@@ -4,12 +4,14 @@ import { INITIAL_PUBLICATIONS } from '../data/publicationsData';
 import { Publication, PublicationStatus } from '../types/course';
 
 interface PublicationsViewProps {
+  publications?: Publication[];
   onBack: () => void;
   initialStatusFilter?: string;
   onSelectPublication: (pub: Publication) => void;
 }
 
 export const PublicationsView: React.FC<PublicationsViewProps> = ({
+  publications = INITIAL_PUBLICATIONS,
   onBack,
   initialStatusFilter,
   onSelectPublication
@@ -18,19 +20,20 @@ export const PublicationsView: React.FC<PublicationsViewProps> = ({
   const [searchQuery, setSearchQuery] = useState('');
 
   const filteredPubs = useMemo(() => {
-    return INITIAL_PUBLICATIONS.filter((pub) => {
+    return publications.filter((pub) => {
       const matchStatus = selectedStatus === 'All' || pub.status === selectedStatus;
       const matchSearch =
         searchQuery.trim() === '' ||
         pub.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
         pub.authors.toLowerCase().includes(searchQuery.toLowerCase()) ||
         pub.journal.toLowerCase().includes(searchQuery.toLowerCase()) ||
-        pub.projectDomain.toLowerCase().includes(searchQuery.toLowerCase()) ||
-        pub.keywords.some(k => k.toLowerCase().includes(searchQuery.toLowerCase()));
+        (pub.projectDomain || '').toLowerCase().includes(searchQuery.toLowerCase()) ||
+        (pub.keywords || []).some(k => k.toLowerCase().includes(searchQuery.toLowerCase()));
 
       return matchStatus && matchSearch;
     });
-  }, [selectedStatus, searchQuery]);
+  }, [publications, selectedStatus, searchQuery]);
+
 
   const getStatusBadge = (status: string) => {
     switch (status) {
@@ -59,7 +62,7 @@ export const PublicationsView: React.FC<PublicationsViewProps> = ({
             <span>Back to Home</span>
           </button>
           <div className="flex items-center gap-2 text-xs font-semibold text-slate-500">
-            <span>OmicsLab-bd</span>
+            <span>OmicsLab-BD</span>
             <span>/</span>
             <span className="text-slate-800">Scientific Outputs</span>
           </div>
@@ -76,7 +79,7 @@ export const PublicationsView: React.FC<PublicationsViewProps> = ({
               Research Publications
             </h1>
             <p className="text-slate-600 mt-2 max-w-2xl text-sm sm:text-base">
-              Explore scientific articles produced by OmicsLab-bd faculty mentors and student researchers in international SCI/Scopus indexed journals.
+              Explore scientific articles produced by OmicsLab-BD faculty mentors and student researchers in international SCI/Scopus indexed journals.
             </p>
           </div>
 
@@ -137,7 +140,8 @@ export const PublicationsView: React.FC<PublicationsViewProps> = ({
                     </span>
                   </div>
                   <div className="text-xs text-slate-400 font-mono">
-                    Year: <strong className="text-slate-700">{pub.year}</strong>
+                    {'Year: '}
+                    <strong className="text-slate-700">{pub.year}</strong>
                   </div>
                 </div>
 
@@ -149,20 +153,20 @@ export const PublicationsView: React.FC<PublicationsViewProps> = ({
                 </h2>
 
                 <div className="text-xs text-slate-600 mb-2 font-medium">
-                  <span className="text-slate-400 font-normal">Authors: </span>
-                  {pub.authors}
+                  <span className="text-slate-400 font-normal">{'Authors: '}</span>
+                  <span>{pub.authors}</span>
                 </div>
 
                 <div className="flex flex-wrap items-center gap-4 text-xs text-slate-500 mb-4 font-semibold">
                   <span className="text-blue-800">{pub.journal}</span>
                   {pub.impactFactor && (
                     <span className="text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded font-mono">
-                      Impact Factor: {pub.impactFactor}
+                      {`Impact Factor: ${pub.impactFactor}`}
                     </span>
                   )}
                   {pub.doi && (
                     <span className="text-slate-400 font-mono text-[11px]">
-                      DOI: {pub.doi}
+                      {`DOI: ${pub.doi}`}
                     </span>
                   )}
                 </div>

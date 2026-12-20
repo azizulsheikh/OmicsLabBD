@@ -1,7 +1,59 @@
-import express, { Request, Response } from 'express';
+import express, { Request, Response, NextFunction } from 'express';
 import { createServer as createViteServer } from 'vite';
+import fs from 'fs';
 import path from 'path';
+import crypto from 'crypto';
 import { initDatabase, DB } from './src/server/db';
+
+const ADMIN_EMAIL = process.env.ADMIN_EMAIL || 'admin@omicslab-bd.org';
+const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD || 'OmicsAdmin2025!';
+const ADMIN_NAME = process.env.ADMIN_NAME || 'Ruhul Kuddus Shiddiky';
+const ADMIN_SECRET = process.env.ADMIN_SECRET || 'omicslab_bd_cpanel_secret_key_2026';
+
+function createAdminToken(email: string): string {
+  const payload = JSON.stringify({
+    email,
+    name: ADMIN_NAME,
+    exp: Date.now() + 7 * 24 * 60 * 60 * 1000 // 7 days
+  });
+  const base64Payload = Buffer.from(payload).toString('base64url');
+  const signature = crypto
+    .createHmac('sha256', ADMIN_SECRET)
+    .update(base64Payload)
+    .digest('base64url');
+  return `${base64Payload}.${signature}`;
+}
+
+function verifyAdminToken(token?: string): { email: string; name: string } | null {
+  if (!token) return null;
+  const parts = token.split('.');
+  if (parts.length !== 2) return null;
+  const [base64Payload, signature] = parts;
+  const expectedSig = crypto
+    .createHmac('sha256', ADMIN_SECRET)
+    .update(base64Payload)
+    .digest('base64url');
+  if (signature !== expectedSig) return null;
+  try {
+    const decoded = JSON.parse(Buffer.from(base64Payload, 'base64url').toString('utf-8'));
+    if (!decoded.exp || Date.now() > decoded.exp) return null;
+    return { email: decoded.email, name: decoded.name || ADMIN_NAME };
+  } catch {
+    return null;
+  }
+}
+
+function requireAdminAuth(req: Request, res: Response, next: NextFunction) {
+  const authHeader = req.headers.authorization;
+  const headerToken = authHeader && authHeader.startsWith('Bearer ') ? authHeader.slice(7) : undefined;
+  const queryToken = typeof req.query.token === 'string' ? req.query.token : undefined;
+  const verified = verifyAdminToken(headerToken || queryToken);
+  if (!verified) {
+    res.status(401).json({ error: 'Unauthorized: Valid Admin authentication required.' });
+    return;
+  }
+  next();
+}
 
 async function startServer() {
   // Initialize MySQL connection pool (or automatic JSON storage fallback)
@@ -15,6 +67,45 @@ async function startServer() {
   app.use(express.urlencoded({ extended: true, limit: '50mb' }));
 
   // ==========================================
+  // 0. ADMIN PANEL AUTHENTICATION (/api/admin/*)
+  // ==========================================
+  app.post('/api/admin/login', (req: Request, res: Response) => {
+    const { email, password } = req.body || {};
+    if (
+      typeof email === 'string' &&
+      typeof password === 'string' &&
+      email.trim().toLowerCase() === ADMIN_EMAIL.trim().toLowerCase() &&
+      password === ADMIN_PASSWORD
+    ) {
+      const token = createAdminToken(ADMIN_EMAIL);
+      res.json({
+        success: true,
+        token,
+        admin: {
+          email: ADMIN_EMAIL,
+          name: ADMIN_NAME
+        }
+      });
+      return;
+    }
+    res.status(401).json({ error: 'Invalid administrator email or password.' });
+  });
+
+  app.get('/api/admin/verify', (req: Request, res: Response) => {
+    const authHeader = req.headers.authorization;
+    const token = authHeader && authHeader.startsWith('Bearer ') ? authHeader.slice(7) : undefined;
+    const verified = verifyAdminToken(token);
+    if (!verified) {
+      res.status(401).json({ authenticated: false });
+      return;
+    }
+    res.json({
+      authenticated: true,
+      admin: verified
+    });
+  });
+
+  // ==========================================
   // 1. DATABASE STATUS & SQL SCHEMA EXPORT
   // ==========================================
   app.get('/api/db-status', async (_req: Request, res: Response) => {
@@ -26,7 +117,7 @@ async function startServer() {
     }
   });
 
-  app.get('/api/database/schema.sql', async (_req: Request, res: Response) => {
+  app.get('/api/database/schema.sql', requireAdminAuth, async (_req: Request, res: Response) => {
     try {
       const sql = await DB.generateLiveSqlDump();
       res.setHeader('Content-Type', 'application/sql; charset=utf-8');
@@ -65,8 +156,8 @@ async function startServer() {
     }
   });
 
-  // POST /api/courses - Create a new course
-  app.post('/api/courses', async (req: Request, res: Response) => {
+  // POST /api/courses - Create a new course (Admin Protected)
+  app.post('/api/courses', requireAdminAuth, async (req: Request, res: Response) => {
     try {
       const newCourse = req.body;
 
@@ -92,7 +183,7 @@ async function startServer() {
         newCourse.lastDateOfRegistration || newCourse.deadline || '2026-12-31';
       const start = newCourse.startingDate || regDeadline;
       const instructorText =
-        newCourse.instructors || newCourse.instructor || 'OmicsLab-bd Faculty';
+        newCourse.instructors || newCourse.instructor || 'OmicsLab-BD Faculty';
       const totalClassesVal =
         newCourse.totalClasses !== undefined ? Number(newCourse.totalClasses) : 16;
       const totalSeatsVal =
@@ -160,8 +251,8 @@ async function startServer() {
     }
   });
 
-  // PUT /api/courses/:id - Update an existing course
-  app.put('/api/courses/:id', async (req: Request, res: Response) => {
+  // PUT /api/courses/:id - Update an existing course (Admin Protected)
+  app.put('/api/courses/:id', requireAdminAuth, async (req: Request, res: Response) => {
     try {
       const existing = await DB.getCourseById(req.params.id);
       if (!existing) {
@@ -219,8 +310,8 @@ async function startServer() {
     }
   });
 
-  // DELETE /api/courses/:id - Delete a course
-  app.delete('/api/courses/:id', async (req: Request, res: Response) => {
+  // DELETE /api/courses/:id - Delete a course (Admin Protected)
+  app.delete('/api/courses/:id', requireAdminAuth, async (req: Request, res: Response) => {
     try {
       const deleted = await DB.deleteCourse(req.params.id);
       if (!deleted) {
@@ -237,7 +328,22 @@ async function startServer() {
   // 3. REST API ROUTES: STUDENTS & ENROLLMENTS
   // ==========================================
 
-  app.get('/api/students', async (_req: Request, res: Response) => {
+  // Public Student Portal Lookup by Email, Phone, or Transaction ID
+  app.get('/api/students/lookup', async (req: Request, res: Response) => {
+    try {
+      const query = typeof req.query.q === 'string' ? req.query.q : '';
+      if (!query.trim()) {
+        res.status(400).json({ error: 'Please provide your registered email, phone number, or TrxID.' });
+        return;
+      }
+      const matches = await DB.getStudentsByLookup(query);
+      res.json(matches);
+    } catch (err: any) {
+      res.status(500).json({ error: err?.message || 'Failed to lookup student enrollment' });
+    }
+  });
+
+  app.get('/api/students', requireAdminAuth, async (_req: Request, res: Response) => {
     try {
       const students = await DB.getStudents();
       res.json(students);
@@ -246,9 +352,9 @@ async function startServer() {
     }
   });
 
-  app.post('/api/students', async (req: Request, res: Response) => {
+  app.post('/api/students', requireAdminAuth, async (req: Request, res: Response) => {
     try {
-      const { name, email, phone, courseId, courseTitle, status, paymentMethod, joinedDate } = req.body;
+      const { name, email, phone, courseId, courseTitle, status, paymentMethod, senderNumber, transactionId, joinedDate } = req.body;
       if (!name || !email) {
         res.status(400).json({ error: 'Student name and email are required' });
         return;
@@ -260,7 +366,9 @@ async function startServer() {
         courseId,
         courseTitle: courseTitle || 'Bioinformatics Cohort',
         status: status || 'Enroll',
-        paymentMethod: paymentMethod || 'card',
+        paymentMethod: paymentMethod || 'bKash',
+        senderNumber: senderNumber || '',
+        transactionId: transactionId || '',
         joinedDate: joinedDate || new Date().toISOString().slice(0, 10)
       });
       res.status(201).json(created);
@@ -269,10 +377,10 @@ async function startServer() {
     }
   });
 
-  // Public Enrollment endpoint triggered from EnrollModal
+  // Public Enrollment endpoint triggered from EnrollModal or Student Portal
   app.post('/api/enrollments', async (req: Request, res: Response) => {
     try {
-      const { fullName, name, email, phone, courseId, courseTitle, paymentMethod } = req.body;
+      const { fullName, name, email, phone, courseId, courseTitle, paymentMethod, senderNumber, transactionId } = req.body;
       const studentName = fullName || name;
       if (!studentName || !email) {
         res.status(400).json({ error: 'Full Name and Email are required for enrollment' });
@@ -285,7 +393,9 @@ async function startServer() {
         courseId: courseId || '',
         courseTitle: courseTitle || 'Bioinformatics Cohort',
         status: 'Enroll',
-        paymentMethod: paymentMethod || 'card',
+        paymentMethod: paymentMethod || 'bKash',
+        senderNumber: senderNumber || phone || '',
+        transactionId: transactionId || '',
         joinedDate: new Date().toISOString().slice(0, 10)
       });
       res.status(201).json(created);
@@ -294,7 +404,7 @@ async function startServer() {
     }
   });
 
-  app.put('/api/students/:id', async (req: Request, res: Response) => {
+  app.put('/api/students/:id', requireAdminAuth, async (req: Request, res: Response) => {
     try {
       const updated = await DB.updateStudent(req.params.id, req.body);
       if (!updated) {
@@ -307,7 +417,7 @@ async function startServer() {
     }
   });
 
-  app.delete('/api/students/:id', async (req: Request, res: Response) => {
+  app.delete('/api/students/:id', requireAdminAuth, async (req: Request, res: Response) => {
     try {
       await DB.deleteStudent(req.params.id);
       res.json({ success: true, deletedId: req.params.id });
@@ -329,7 +439,20 @@ async function startServer() {
     }
   });
 
-  app.put('/api/publications/:id', async (req: Request, res: Response) => {
+  app.post('/api/publications', requireAdminAuth, async (req: Request, res: Response) => {
+    try {
+      if (!req.body?.title) {
+        res.status(400).json({ error: 'Publication title is required' });
+        return;
+      }
+      const created = await DB.createPublication(req.body);
+      res.status(201).json(created);
+    } catch (err: any) {
+      res.status(500).json({ error: err?.message || 'Failed to create publication' });
+    }
+  });
+
+  app.put('/api/publications/:id', requireAdminAuth, async (req: Request, res: Response) => {
     try {
       const updated = await DB.updatePublication(req.params.id, req.body);
       if (!updated) {
@@ -339,6 +462,15 @@ async function startServer() {
       res.json(updated);
     } catch (err: any) {
       res.status(500).json({ error: err?.message || 'Failed to update publication' });
+    }
+  });
+
+  app.delete('/api/publications/:id', requireAdminAuth, async (req: Request, res: Response) => {
+    try {
+      await DB.deletePublication(req.params.id);
+      res.json({ success: true, deletedId: req.params.id });
+    } catch (err: any) {
+      res.status(500).json({ error: err?.message || 'Failed to delete publication' });
     }
   });
 
@@ -355,7 +487,20 @@ async function startServer() {
     }
   });
 
-  app.put('/api/researchers/:id', async (req: Request, res: Response) => {
+  app.post('/api/researchers', requireAdminAuth, async (req: Request, res: Response) => {
+    try {
+      if (!req.body?.name) {
+        res.status(400).json({ error: 'Researcher name is required' });
+        return;
+      }
+      const created = await DB.createResearcher(req.body);
+      res.status(201).json(created);
+    } catch (err: any) {
+      res.status(500).json({ error: err?.message || 'Failed to create researcher' });
+    }
+  });
+
+  app.put('/api/researchers/:id', requireAdminAuth, async (req: Request, res: Response) => {
     try {
       const updated = await DB.updateResearcher(req.params.id, req.body);
       if (!updated) {
@@ -368,26 +513,89 @@ async function startServer() {
     }
   });
 
+  app.delete('/api/researchers/:id', requireAdminAuth, async (req: Request, res: Response) => {
+    try {
+      await DB.deleteResearcher(req.params.id);
+      res.json({ success: true, deletedId: req.params.id });
+    } catch (err: any) {
+      res.status(500).json({ error: err?.message || 'Failed to delete researcher' });
+    }
+  });
+
   // ==========================================
-  // VITE MIDDLEWARE / STATIC ASSETS
+  // 6. API 404 GUARD (Prevent /api/* falling through to SPA HTML)
   // ==========================================
+  app.use((req: Request, res: Response, next: NextFunction) => {
+    if (req.path === '/api' || req.path.startsWith('/api/')) {
+      res.status(404).json({ error: 'API endpoint not found' });
+      return;
+    }
+    next();
+  });
+
+  // ==========================================
+  // 7. VITE MIDDLEWARE / STATIC ASSETS & SPA FALLBACK
+  // ==========================================
+  const distPath = path.join(process.cwd(), 'dist');
+  const distIndexPath = path.join(distPath, 'index.html');
+  const rootIndexPath = path.join(process.cwd(), 'index.html');
+  let viteServer: Awaited<ReturnType<typeof createViteServer>> | null = null;
+
   if (process.env.NODE_ENV !== 'production') {
-    const vite = await createViteServer({
+    viteServer = await createViteServer({
       server: { middlewareMode: true },
-      appType: 'spa',
+      appType: 'custom',
     });
-    app.use(vite.middlewares);
+    app.use(viteServer.middlewares);
+    if (fs.existsSync(distPath)) {
+      app.use(express.static(distPath));
+    }
   } else {
-    const distPath = path.join(process.cwd(), 'dist');
     app.use(express.static(distPath));
-    app.get('*all', (_req: Request, res: Response) => {
-      res.sendFile(path.join(distPath, 'index.html'));
-    });
   }
 
+  // Unconditional SPA fallback for GET/HEAD client routes regardless of NODE_ENV
+  app.use(async (req: Request, res: Response, next: NextFunction) => {
+    if (req.method !== 'GET' && req.method !== 'HEAD') {
+      next();
+      return;
+    }
+    if (req.path === '/api' || req.path.startsWith('/api/')) {
+      next();
+      return;
+    }
+    const trimmedPath = req.path.replace(/\/+$/, '');
+    const lastSegment = trimmedPath.split('/').pop() || '';
+    if (path.posix.extname(lastSegment) !== '' || lastSegment.startsWith('.')) {
+      next();
+      return;
+    }
+    if (fs.existsSync(distIndexPath)) {
+      res.sendFile(distIndexPath);
+      return;
+    }
+    if (fs.existsSync(rootIndexPath)) {
+      if (viteServer) {
+        try {
+          const rawHtml = fs.readFileSync(rootIndexPath, 'utf-8');
+          const html = await viteServer.transformIndexHtml(req.originalUrl, rawHtml);
+          res.status(200).set({ 'Content-Type': 'text/html' }).end(html);
+          return;
+        } catch (err) {
+          next(err);
+          return;
+        }
+      }
+      res.sendFile(rootIndexPath);
+      return;
+    }
+    next();
+  });
+
   app.listen(PORT, '0.0.0.0', () => {
-    console.log(`OmicsLab-bd server running at http://localhost:${PORT}`);
+    console.log(`OmicsLab-BD server running at http://localhost:${PORT}`);
   });
 }
 
 startServer();
+

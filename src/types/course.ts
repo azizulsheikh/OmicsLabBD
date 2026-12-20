@@ -18,7 +18,9 @@ export interface Course {
   totalSeats?: number | string; // e.g. 30
   startingDate?: string; // e.g. "2026-11-25"
   lastDateOfRegistration?: string; // e.g. "2026-11-20"
-  courseFee?: number; // e.g. 95
+  courseFee?: number; // e.g. 3000
+  studentFee?: number; // e.g. 3000
+  professionalFee?: number; // e.g. 3500
   instructors?: string; // e.g. "Abdul Kuddus (B.Pharm, M.Pharm)"
   instructor: string;
   mode: string; // e.g. "Online Live", "Self-Paced", "Hybrid"
@@ -83,16 +85,18 @@ export interface TeamMember {
   researchFocus?: string[];
   publicationsCount?: number;
   email?: string;
+  links?: { label: string; url: string }[];
 }
 
 export interface ResearchProject {
   id: string;
-  code: 'Project 1' | 'Project 2' | 'Project 3' | 'Project 4';
+  code: string;
   title: string;
   slug: string;
   domain: string;
   description: string;
   leadResearcher: string;
+  members: string[];
   status: 'Active Discovery' | 'Pre-Clinical Validation' | 'Computational Modeling' | 'Data Pipeline Phase';
   objectives: string[];
   toolsUsed: string[];

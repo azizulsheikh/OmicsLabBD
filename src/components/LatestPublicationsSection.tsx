@@ -28,8 +28,8 @@ export const LatestPublicationsSection: React.FC<LatestPublicationsSectionProps>
   const [canScrollLeft, setCanScrollLeft] = useState(false);
   const [canScrollRight, setCanScrollRight] = useState(true);
 
-  // Take all 6 publications for the horizontal carousel
-  const displayPubs = publications.slice(0, 6);
+  // Take all 5 verified publications for the horizontal carousel
+  const displayPubs = publications.slice(0, 5);
 
   // Auto-scroll continuously/periodically to the right
   useEffect(() => {
@@ -130,7 +130,7 @@ export const LatestPublicationsSection: React.FC<LatestPublicationsSectionProps>
               Latest Publications
             </h2>
             <p className="text-sm text-slate-500 mt-1">
-              Peer-reviewed contributions co-authored with student researchers and academic fellows. Scroll horizontally through all {displayPubs.length} research papers.
+              {`Peer-reviewed contributions co-authored with student researchers and academic fellows. Scroll horizontally through all ${displayPubs.length} research papers.`}
             </p>
           </div>
 
@@ -221,7 +221,7 @@ export const LatestPublicationsSection: React.FC<LatestPublicationsSectionProps>
                   <div className="relative z-10 flex items-center justify-between text-[11px] text-slate-300 pt-2 border-t border-white/10">
                     <span className="font-semibold truncate max-w-[170px]">{pub.journal}</span>
                     {pub.impactFactor && (
-                      <span className="text-emerald-400 font-mono font-bold">IF: {pub.impactFactor}</span>
+                      <span className="text-emerald-400 font-mono font-bold">{`IF: ${pub.impactFactor}`}</span>
                     )}
                   </div>
                 </div>
@@ -235,7 +235,7 @@ export const LatestPublicationsSection: React.FC<LatestPublicationsSectionProps>
                     </span>
                     {pub.doi && (
                       <span className="text-[10px] text-slate-400 font-mono truncate max-w-[130px]">
-                        DOI: {pub.doi}
+                        {`DOI: ${pub.doi}`}
                       </span>
                     )}
                   </div>
@@ -251,8 +251,8 @@ export const LatestPublicationsSection: React.FC<LatestPublicationsSectionProps>
 
                   {/* Authors */}
                   <p className="text-xs text-slate-600 mb-2 font-medium line-clamp-1">
-                    <span className="text-slate-400 font-normal">Authors: </span>
-                    {pub.authors}
+                    <span className="text-slate-400 font-normal">{'Authors: '}</span>
+                    <span>{pub.authors}</span>
                   </p>
 
                   {/* Abstract Preview */}

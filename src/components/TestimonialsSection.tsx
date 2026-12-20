@@ -5,35 +5,35 @@ export const TestimonialsSection: React.FC = () => {
   const testimonials = [
     {
       id: 't1',
-      name: 'David Lindqvist',
-      role: 'Senior Data Analyst at Vattenfall',
-      avatarInitial: 'D',
-      courseTaken: 'Applied Data Science & Machine Learning',
+      name: 'Md Shahriar Shuvo',
+      role: 'Department of Pharmacy, University of Rajshahi',
+      avatarInitial: 'M',
+      courseTaken: 'Batch 01 — CADD & Network Pharmacology',
       quote:
-        'The live Bayesian inference labs were a breakthrough. Dr. Sarah Chen tore apart real model drift cases from production. Within two months of graduating, I led our team’s demand forecasting overhaul.',
-      outcome: 'Promoted to Lead Analyst within 4 months',
+        'The hands-on docking, network pharmacology, and pan-cancer bioinformatics sessions bridged classroom theory with real computational manuscript preparation.',
+      outcome: 'Active Member — Project 03 & Project 04',
       rating: 5
     },
     {
       id: 't2',
-      name: 'Maya Patel',
-      role: 'Full-Stack Software Engineer at Klarna',
-      avatarInitial: 'M',
-      courseTaken: 'Modern Full-Stack with Next.js',
+      name: 'Tithipriya Debnath',
+      role: 'Biochemistry & Molecular Biology, University of Rajshahi',
+      avatarInitial: 'T',
+      courseTaken: 'Batch 01 — Bioinformatics & Systems Biology',
       quote:
-        'Most bootcamps teach surface-level syntax. StatX Academy’s Next.js App Router and Server Action architecture sessions actually prepared me for production-scale micro-frontends.',
-      outcome: 'Secured Senior Developer position',
+        'Working directly on target curation, protein–ligand interaction analysis, and pathway enrichment gave me the confidence to contribute to ongoing multi-author research.',
+      outcome: 'Active Member — Project 03 & Project 04',
       rating: 5
     },
     {
       id: 't3',
-      name: 'Carlos Mendez',
-      role: 'VP of Finance & Analytics at Kinetix',
-      avatarInitial: 'C',
-      courseTaken: 'Executive Business Intelligence',
+      name: 'Marina Yesmin',
+      role: 'Department of Pharmacy, Manarat International University',
+      avatarInitial: 'M',
+      courseTaken: 'Advanced CADD & Drug Discovery',
       quote:
-        'Elena’s cohort taught me how to present quantitative risk to board members with zero clutter. The retention triangle model we built in class is now our core reporting standard.',
-      outcome: 'Built company-wide KPI deck',
+        'From phytochemical library curation to microarray differential expression analysis, OmicsLab-BD mentorship focuses strictly on reproducible scientific workflows.',
+      outcome: 'Active Member — Project 05',
       rating: 5
     }
   ];
@@ -44,13 +44,13 @@ export const TestimonialsSection: React.FC = () => {
         <div className="text-center max-w-2xl mx-auto mb-14">
           <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 text-emerald-700 text-xs font-semibold border border-emerald-200 mb-3">
             <CheckCircle className="w-3.5 h-3.5" />
-            <span>Verified Student Outcomes</span>
+            <span>Cohort &amp; Research Outcomes</span>
           </div>
           <h2 className="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
-            Hear from Ambitious Professionals
+            From Live Training to Research Teams
           </h2>
           <p className="text-slate-600 mt-2 text-sm sm:text-base">
-            Over 500 working engineers, analysts, and founders have leveled up through StatX Academy live cohorts.
+            98+ participants across Batch 01–03 have trained with OmicsLab-BD, with top learners advancing into collaborative research projects.
           </p>
         </div>
 

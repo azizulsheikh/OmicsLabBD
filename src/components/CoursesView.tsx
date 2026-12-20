@@ -1,4 +1,4 @@
-import React, { useState, useMemo } from 'react';
+import React, { useState, useMemo, useEffect } from 'react';
 import { Course, CourseStatus } from '../types/course';
 import { CourseCard } from './CourseCard';
 import { Search, Filter, RotateCcw, ArrowLeft, Sparkles, BookOpen } from 'lucide-react';
@@ -23,6 +23,12 @@ export const CoursesView: React.FC<CoursesViewProps> = ({
   const [selectedStatus, setSelectedStatus] = useState<string>(initialStatusFilter || 'All');
   const [selectedCategory, setSelectedCategory] = useState<string>('All');
   const [searchQuery, setSearchQuery] = useState<string>('');
+
+  useEffect(() => {
+    if (initialStatusFilter) {
+      setSelectedStatus(initialStatusFilter);
+    }
+  }, [initialStatusFilter]);
 
   // Extract unique categories
   const categories = useMemo(() => {
@@ -64,7 +70,7 @@ export const CoursesView: React.FC<CoursesViewProps> = ({
             <span>Back to Home</span>
           </button>
           <div className="flex items-center gap-2 text-xs font-semibold text-slate-500">
-            <span>OmicsLab-bd</span>
+            <span>OmicsLab-BD</span>
             <span>/</span>
             <span className="text-slate-800">Training Catalog</span>
           </div>

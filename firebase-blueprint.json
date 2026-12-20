@@ -1,0 +1,343 @@
+{
+  "entities": {
+    "Course": {
+      "title": "Course",
+      "description": "Bioinformatics and computational biology training course record",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Unique course identifier"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 300,
+          "description": "Course title"
+        },
+        "thumbnailUrl": {
+          "type": "string",
+          "maxLength": 900000,
+          "description": "Thumbnail image URL or Data URL"
+        },
+        "thumbnailFileName": {
+          "type": "string",
+          "maxLength": 255
+        },
+        "level": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "duration": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "totalClasses": {
+          "type": "number"
+        },
+        "totalSeats": {
+          "type": "number"
+        },
+        "startingDate": {
+          "type": "string",
+          "maxLength": 50
+        },
+        "lastDateOfRegistration": {
+          "type": "string",
+          "maxLength": 50
+        },
+        "deadline": {
+          "type": "string",
+          "maxLength": 50
+        },
+        "courseFee": {
+          "type": "number"
+        },
+        "studentFee": {
+          "type": "number",
+          "description": "Course fee for Students in BDT"
+        },
+        "professionalFee": {
+          "type": "number",
+          "description": "Course fee for Professionals in BDT"
+        },
+        "currentPrice": {
+          "type": "number"
+        },
+        "originalPrice": {
+          "type": "number"
+        },
+        "instructors": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "instructor": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "mode": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "category": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "status": {
+          "type": "string",
+          "enum": ["Upcoming", "Ongoing", "Completed"],
+          "maxLength": 30
+        },
+        "featured": {
+          "type": "boolean"
+        },
+        "scheduleFileName": {
+          "type": "string",
+          "maxLength": 255
+        },
+        "scheduleFileUrl": {
+          "type": "string",
+          "maxLength": 900000
+        },
+        "syllabusFileName": {
+          "type": "string",
+          "maxLength": 255
+        },
+        "syllabusFileUrl": {
+          "type": "string",
+          "maxLength": 900000
+        },
+        "whyThisCourse": {
+          "type": "string",
+          "maxLength": 5000
+        },
+        "forWhomThisCourse": {
+          "type": "string",
+          "maxLength": 5000
+        },
+        "fullDescription": {
+          "type": "string",
+          "maxLength": 5000
+        },
+        "rating": {
+          "type": "number"
+        },
+        "reviewsCount": {
+          "type": "number"
+        },
+        "studentsCount": {
+          "type": "number"
+        },
+        "prerequisites": {
+          "type": "array",
+          "description": "Bounded list of prerequisites (max 20)"
+        },
+        "syllabus": {
+          "type": "array",
+          "description": "Bounded list of syllabus modules (max 25)"
+        }
+      },
+      "required": ["id", "title", "status", "courseFee"]
+    },
+    "Student": {
+      "title": "Student",
+      "description": "Student cohort enrollment and payment verification record",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "userId": {
+          "type": "string",
+          "maxLength": 128,
+          "description": "Firebase Auth UID of the enrolled student"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "email": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 254
+        },
+        "phone": {
+          "type": "string",
+          "maxLength": 60
+        },
+        "courseId": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "courseTitle": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 300
+        },
+        "status": {
+          "type": "string",
+          "enum": ["Enroll", "Current", "Alumni"],
+          "maxLength": 30
+        },
+        "paymentMethod": {
+          "type": "string",
+          "maxLength": 50
+        },
+        "senderNumber": {
+          "type": "string",
+          "maxLength": 60
+        },
+        "transactionId": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "joinedDate": {
+          "type": "string",
+          "maxLength": 40
+        }
+      },
+      "required": ["id", "userId", "name", "email", "courseTitle", "status", "joinedDate"]
+    },
+    "Publication": {
+      "title": "Publication",
+      "description": "Peer-reviewed scientific research publication record",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 500
+        },
+        "authors": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 500
+        },
+        "journal": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 300
+        },
+        "year": {
+          "type": "number"
+        },
+        "status": {
+          "type": "string",
+          "enum": ["Published", "Under Review", "Submitted"],
+          "maxLength": 40
+        },
+        "doi": {
+          "type": "string",
+          "maxLength": 150
+        },
+        "impactFactor": {
+          "type": "string",
+          "maxLength": 50
+        },
+        "abstract": {
+          "type": "string",
+          "maxLength": 8000
+        },
+        "projectDomain": {
+          "type": "string",
+          "maxLength": 150
+        },
+        "graphicalAbstractUrl": {
+          "type": "string",
+          "maxLength": 900000
+        },
+        "keywords": {
+          "type": "array",
+          "description": "Bounded list of keywords (max 15)"
+        }
+      },
+      "required": ["id", "title", "authors", "journal", "year", "status"]
+    },
+    "Researcher": {
+      "title": "Researcher",
+      "description": "Research team member record",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "project": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 250
+        },
+        "role": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "status": {
+          "type": "string",
+          "enum": ["Current", "Completed"],
+          "maxLength": 30
+        }
+      },
+      "required": ["id", "name", "project", "role", "status"]
+    },
+    "AdminUser": {
+      "title": "AdminUser",
+      "description": "Verified administrator account record",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "email": {
+          "type": "string",
+          "maxLength": 254
+        },
+        "name": {
+          "type": "string",
+          "maxLength": 200
+        }
+      },
+      "required": ["uid", "email", "name"]
+    }
+  },
+  "firestore": {
+    "/courses/{courseId}": {
+      "schema": "Course",
+      "description": "Publicly readable catalog of bioinformatics courses, managed by administrators"
+    },
+    "/students/{studentId}": {
+      "schema": "Student",
+      "description": "Student cohort enrollments and payment records, isolated to the enrolled student owner and administrators"
+    },
+    "/publications/{publicationId}": {
+      "schema": "Publication",
+      "description": "Publicly readable research publications, managed by administrators"
+    },
+    "/researchers/{researcherId}": {
+      "schema": "Researcher",
+      "description": "Publicly readable research team roster, managed by administrators"
+    },
+    "/admins/{adminUid}": {
+      "schema": "AdminUser",
+      "description": "Trusted administrator lookup collection"
+    }
+  }
+}

@@ -1,439 +1,406 @@
 [
   {
-    "id": "omics-101",
-    "title": "Comprehensive Bioinformatics & Computational Genomics",
-    "thumbnailUrl": "",
-    "thumbnailFileName": "bioinformatics_genomics_banner.png",
-    "level": "Beginner to Intermediate",
-    "duration": "16 hours",
-    "totalClasses": 16,
-    "totalSeats": 35,
-    "startingDate": "2026-11-25",
-    "lastDateOfRegistration": "2026-11-20",
-    "deadline": "2026-11-20",
-    "courseFee": 95,
-    "currentPrice": 95,
-    "originalPrice": 180,
-    "instructors": "Abdul Kuddus (B.Pharm, M.Pharm)",
-    "instructor": "Abdul Kuddus (B.Pharm, M.Pharm)",
-    "mode": "Online Live",
-    "category": "Bioinformatics",
-    "status": "Ongoing",
-    "featured": true,
-    "scheduleFileName": "Omics101_Class_Schedule.pdf",
-    "syllabusFileName": "Omics101_Complete_Syllabus.pdf",
-    "whyThisCourse": "Master biological databases (NCBI, UniProt, Ensembl), pairwise and multiple sequence alignment (BLAST, Clustal Omega), phylogenetic tree construction, Python for biocomputing, and functional annotation pipelines.",
-    "forWhomThisCourse": "Undergraduate and postgraduate students, researchers, and faculty in Pharmacy, Biotechnology, Biochemistry, Microbiology, and Genetic Engineering seeking hands-on genomic analysis skills.",
-    "fullDescription": "Master biological databases (NCBI, UniProt, Ensembl), pairwise and multiple sequence alignment (BLAST, Clustal Omega), phylogenetic tree construction, Python for biocomputing, and functional annotation pipelines.",
-    "rating": 4.95,
-    "reviewsCount": 240,
-    "studentsCount": 580,
-    "prerequisites": [
-      "Foundational knowledge of molecular biology & genetics",
-      "Basic computer literacy"
-    ],
-    "syllabus": [
-      {
-        "title": "Module 1: Biological Databases & Sequence Retrieval",
-        "lecturesCount": 4,
-        "duration": "4 hours",
-        "topics": [
-          "NCBI, EMBL, DDBJ structure",
-          "UniProt & PDB curation",
-          "FASTA/GenBank format parsing in BioPython",
-          "Query automation"
-        ]
-      },
-      {
-        "title": "Module 2: Sequence Alignment & Phylogenetics",
-        "lecturesCount": 4,
-        "duration": "4 hours",
-        "topics": [
-          "Global (Needleman-Wunsch) vs Local (Smith-Waterman)",
-          "BLAST algorithms (blastn, blastp, blastx)",
-          "Phylogenetic tree inference (Neighbor-Joining, Maximum Likelihood)",
-          "MEGA software labs"
-        ]
-      },
-      {
-        "title": "Module 3: Structural Bioinformatics & Protein Modeling",
-        "lecturesCount": 4,
-        "duration": "4 hours",
-        "topics": [
-          "AlphaFold2 structure prediction",
-          "Homology modeling with SWISS-MODEL",
-          "Ramachandran plot validation",
-          "PyMOL visualization"
-        ]
-      },
-      {
-        "title": "Module 4: Functional Genomics & Enrichment",
-        "lecturesCount": 4,
-        "duration": "4 hours",
-        "topics": [
-          "Gene Ontology (GO) annotation",
-          "KEGG pathway enrichment",
-          "DAVID & Metascape pipeline",
-          "Manuscript figure generation"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "omics-102",
-    "title": "Computer-Aided Drug Design (CADD) & DFT Calculations",
-    "thumbnailUrl": "",
-    "thumbnailFileName": "cadd_dft_training_cover.png",
+    "id": "advanced-cadd-quantum-computatio-mxrerxl8",
+    "title": "Batch 04: Advanced CADD & Quantum Computation",
+    "thumbnailUrl": "/assets/aistudio/image-3760fb79.png",
+    "thumbnailFileName": "image-3760fb79.png",
     "level": "Intermediate to Advanced",
-    "duration": "18 hours",
-    "totalClasses": 18,
+    "duration": "6 Days (Practical Hands-on)",
+    "totalClasses": 6,
     "totalSeats": 30,
-    "startingDate": "2026-12-02",
-    "lastDateOfRegistration": "2026-11-28",
-    "deadline": "2026-11-28",
-    "courseFee": 120,
-    "currentPrice": 120,
-    "originalPrice": 220,
-    "instructors": "Sajib Ghosh (B.Pharm, M.Pharm)",
-    "instructor": "Sajib Ghosh (B.Pharm, M.Pharm)",
+    "startingDate": "2026-12-18",
+    "lastDateOfRegistration": "",
+    "deadline": "",
+    "courseFee": 2490,
+    "studentFee": 2490,
+    "professionalFee": 2990,
+    "currentPrice": 2490,
+    "originalPrice": 2990,
+    "instructors": "Ruhul Kuddus Shiddiky & Sajib Ghosh",
+    "instructor": "Ruhul Kuddus Shiddiky & Sajib Ghosh",
     "mode": "Online Live",
     "category": "CADD & DFT",
-    "status": "Upcoming",
-    "featured": true,
-    "scheduleFileName": "CADD_DFT_Cohort_Schedule.pdf",
-    "syllabusFileName": "CADD_DFT_Detailed_Syllabus.pdf",
-    "whyThisCourse": "End-to-end small molecule rational drug design: molecular docking (AutoDock Vina, Schrödinger Glide workflows), ADMET pharmacokinetics, DFT electronic descriptors (Gaussian/ORCA), and Molecular Dynamics simulation analysis.",
-    "forWhomThisCourse": "B.Pharm, M.Pharm, Medicinal Chemistry, Biochemistry, and Computational Chemistry scholars aiming to publish high-impact Q1/Q2 in-silico drug discovery papers.",
-    "fullDescription": "End-to-end small molecule rational drug design: molecular docking (AutoDock Vina, Schrödinger Glide workflows), ADMET pharmacokinetics, DFT electronic descriptors (Gaussian/ORCA), and Molecular Dynamics simulation analysis.",
-    "rating": 4.98,
-    "reviewsCount": 310,
-    "studentsCount": 720,
-    "prerequisites": [
-      "Basic understanding of organic chemistry & medicinal chemistry",
-      "Introductory biochemistry"
-    ],
-    "syllabus": [
-      {
-        "title": "Module 1: Ligand Preparation & Pharmacophore Modeling",
-        "lecturesCount": 4,
-        "duration": "4.5 hours",
-        "topics": [
-          "PubChem & Zinc15 virtual screening",
-          "Energy minimization (MMFF94, OPLS)",
-          "Lipinski Rule of 5 & pkCSM ADMET",
-          "3D Pharmacophore generation"
-        ]
-      },
-      {
-        "title": "Module 2: Macromolecular Docking & Scoring",
-        "lecturesCount": 5,
-        "duration": "5 hours",
-        "topics": [
-          "Grid generation & receptor pocket definition",
-          "Rigid vs flexible docking with AutoDock Vina",
-          "Non-covalent interaction fingerprinting",
-          "Discovery Studio 2D/3D interaction maps"
-        ]
-      },
-      {
-        "title": "Module 3: Density Functional Theory (DFT) Quantum Chemistry",
-        "lecturesCount": 4,
-        "duration": "4.5 hours",
-        "topics": [
-          "HOMO-LUMO energy gap calculation",
-          "Molecular Electrostatic Potential (MEP) surfaces",
-          "Global chemical reactivity descriptors",
-          "ORCA/Gaussian output interpretation"
-        ]
-      },
-      {
-        "title": "Module 4: Molecular Dynamics (MD) Simulation Essentials",
-        "lecturesCount": 4,
-        "duration": "4 hours",
-        "topics": [
-          "GROMACS 100ns trajectory analysis",
-          "RMSD, RMSF, Rg, and SASA plots",
-          "MM-PBSA/GBSA binding free energy",
-          "Publication-ready results writeup"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "omics-103",
-    "title": "Network Pharmacology & Systems Biology for Herbal Medicine",
-    "thumbnailUrl": "",
-    "thumbnailFileName": "network_pharmacology_banner.png",
-    "level": "All Levels",
-    "duration": "14 hours",
-    "totalClasses": 14,
-    "totalSeats": 40,
-    "startingDate": "2026-11-18",
-    "lastDateOfRegistration": "2026-11-15",
-    "deadline": "2026-11-15",
-    "courseFee": 105,
-    "currentPrice": 105,
-    "originalPrice": 190,
-    "instructors": "Abdul Kuddus (B.Pharm, M.Pharm)",
-    "instructor": "Abdul Kuddus (B.Pharm, M.Pharm)",
-    "mode": "Online Live",
-    "category": "Network Pharmacology",
     "status": "Ongoing",
     "featured": true,
-    "scheduleFileName": "Network_Pharm_Schedule.pdf",
-    "syllabusFileName": "Network_Pharm_Syllabus.pdf",
-    "whyThisCourse": "Decipher multi-component, multi-target mechanisms of medicinal phytocompounds against complex human diseases using TCMSP, SwissTargetPrediction, Cytoscape network topological analysis, and molecular verification.",
-    "forWhomThisCourse": "Natural product researchers, pharmacognosy scholars, pharmacology students, and systems biology enthusiasts investigating traditional and herbal therapeutics.",
-    "fullDescription": "Decipher multi-component, multi-target mechanisms of medicinal phytocompounds against complex human diseases using TCMSP, SwissTargetPrediction, Cytoscape network topological analysis, and molecular verification.",
-    "rating": 4.91,
-    "reviewsCount": 178,
-    "studentsCount": 450,
+    "scheduleFileName": "Course_Module_4th_Batch.pdf",
+    "scheduleFileUrl": "/assets/aistudio/Course_Module_4th_Batch_177f9c5c.pdf",
+    "syllabusFileName": "Course_Module_4th_Batch.pdf",
+    "syllabusFileUrl": "/assets/aistudio/Course_Module_4th_Batch_177f9c5c.pdf",
+    "whyThisCourse": "A 6-day practical hands-on journey from phytochemical selection to molecular interactions and computational drug discovery: integrated CADD & DFT workflows, phytochemical curation, PASS prediction, protein preparation & homology modelling, molecular docking strategies, Gaussian/GaussView DFT calculations (HOMO-LUMO & MEP), MD simulation analysis (RMSD, RMSF, SASA, Rg, PCA, MM/GBSA & MM/PBSA), and scientific manuscript preparation.\n\nRegistration Form: https://forms.gle/3ZVNA7cBuM6jUoj98",
+    "forWhomThisCourse": "Undergraduate and postgraduate students, researchers, and faculty in Pharmacy, Biochemistry, Biotechnology, Chemistry, and Life Sciences seeking hands-on CADD, DFT, and MD research workflows.\n\nRegister here: https://forms.gle/3ZVNA7cBuM6jUoj98",
+    "fullDescription": "A 6-day practical hands-on journey from phytochemical selection to molecular interactions and computational drug discovery.",
+    "rating": 4.9,
+    "reviewsCount": 30,
+    "studentsCount": 30,
     "prerequisites": [
-      "Basic pharmacology & biochemistry background"
+      "Foundational understanding of chemistry & biology",
+      "Personal laptop or desktop computer"
     ],
     "syllabus": [
       {
-        "title": "Module 1: Phytochemical Data Mining & Target Fishing",
-        "lecturesCount": 4,
-        "duration": "3.5 hours",
+        "title": "Class 1: Introduction to Bioinformatics and CADD",
+        "lecturesCount": 1,
+        "duration": "Live Session",
         "topics": [
-          "TCMSP, IMPPAT & SymMap compound extraction",
-          "OB & DL oral bioavailability screening",
-          "SwissTargetPrediction & SEA target identification",
-          "GeneCards & DisGeNET disease target mapping"
+          "Concept and Scope: bioinformatics in biomedical & pharmaceutical research; protein & ligand foundations; CADD workflow stages",
+          "Molecular Docking & Protein-Ligand Interactions: binding pockets, docking poses, scoring functions, 2D diagrams & 3D visualization",
+          "ADMET, DFT and MD Introduction: pharmacokinetic properties, Density Functional Theory basics, and Molecular Dynamics stability"
         ]
       },
       {
-        "title": "Module 2: Network Construction & Cytoscape Analysis",
-        "lecturesCount": 4,
-        "duration": "4 hours",
+        "title": "Class 2: Phytochemical Selection, Retrieval and PASS Prediction",
+        "lecturesCount": 1,
+        "duration": "Live Session",
         "topics": [
-          "Venn diagram intersection analysis",
-          "Herb-Compound-Target-Disease network assembly",
-          "CytoHubba top hub gene screening",
-          "MCODE molecular cluster detection"
+          "Literature-based phytochemical retrieval & compound verification (PubChem IDs, formula, SMILES)",
+          "Natural-product databases: TCMSP, IMPPAT, BMPPD, and Dr. Duke's Phytochemical & Ethnobotanical Databases",
+          "In silico PASS prediction: interpreting Pa and Pi activity scores and prioritizing leads"
         ]
       },
       {
-        "title": "Module 3: Protein-Protein Interaction (PPI) Networks",
-        "lecturesCount": 3,
-        "duration": "3.5 hours",
+        "title": "Class 3: Protein Selection, Retrieval and Standardization",
+        "lecturesCount": 1,
+        "duration": "Live Session",
         "topics": [
-          "STRING database API mapping",
-          "Degree, Betweenness, Closeness centrality",
-          "Survival & expression verification in GEPIA2"
+          "Protein target selection & retrieval from RCSB PDB; chain, resolution, and binding-site assessment",
+          "Protein preparation and standardization: chain selection, hydrogen addition, and binding-site preparation",
+          "Homology modelling: sequence retrieval, template alignment, model refinement, and structural validation"
         ]
       },
       {
-        "title": "Module 4: Molecular Docking Validation",
-        "lecturesCount": 3,
-        "duration": "3 hours",
+        "title": "Class 4: Molecular Docking and Post-Docking Analysis",
+        "lecturesCount": 1,
+        "duration": "Live Session",
         "topics": [
-          "Validating core active ingredients on key hub proteins",
-          "Binding affinity scoring",
-          "Final capstone paper draft"
+          "Blind docking, site-specific docking, redocking, ensemble docking, and batch compound screening",
+          "Post-docking analysis: hydrogen bonds, hydrophobic, pi-pi, and pi-cation interactions",
+          "Generating publication-quality 2D interaction diagrams and 3D protein-ligand binding figures"
+        ]
+      },
+      {
+        "title": "Class 5: DFT Calculation and Result Interpretation",
+        "lecturesCount": 1,
+        "duration": "Live Session",
+        "topics": [
+          "Quantum chemistry & DFT fundamentals: functionals, basis sets, and geometry optimization",
+          "Hands-on Gaussian and GaussView input preparation, charge, multiplicity, and execution",
+          "Extracting HOMO, LUMO, HOMO-LUMO energy gap, and Molecular Electrostatic Potential (MEP) maps"
+        ]
+      },
+      {
+        "title": "Class 6: MD Simulation and Manuscript Preparation",
+        "lecturesCount": 1,
+        "duration": "Live Session",
+        "topics": [
+          "MD trajectory analysis: RMSD, RMSF, SASA, radius of gyration (Rg), PCA, MM/GBSA, and MM/PBSA",
+          "Literature organization and manuscript sections: Introduction, Methods, Results, Discussion, Conclusion",
+          "Scientific figure/table preparation and interactive Q&A session"
         ]
       }
     ]
   },
   {
-    "id": "omics-104",
-    "title": "Cancer Bioinformatics & Multi-Omics Precision Oncology",
-    "thumbnailUrl": "",
-    "thumbnailFileName": "cancer_bioinformatics_cover.png",
+    "id": "ai-driven-next-generation-vaccin-mxrev7m4",
+    "title": "Batch 05: AI-Driven Next Generation Vaccine Design",
+    "thumbnailUrl": "/assets/aistudio/image-398985c6.png",
+    "thumbnailFileName": "image-398985c6.png",
     "level": "Intermediate",
-    "duration": "15 hours",
-    "totalClasses": 15,
+    "duration": "Live Online Cohort",
+    "totalClasses": 5,
     "totalSeats": 25,
-    "startingDate": "2026-12-10",
-    "lastDateOfRegistration": "2026-12-05",
-    "deadline": "2026-12-05",
-    "courseFee": 115,
-    "currentPrice": 115,
-    "originalPrice": 210,
-    "instructors": "Sajib Ghosh (B.Pharm, M.Pharm)",
-    "instructor": "Sajib Ghosh (B.Pharm, M.Pharm)",
+    "startingDate": "2027-01-11",
+    "lastDateOfRegistration": "",
+    "deadline": "",
+    "courseFee": 2990,
+    "studentFee": 2990,
+    "professionalFee": 3490,
+    "currentPrice": 2990,
+    "originalPrice": 3490,
+    "instructors": "Pritom Kundu",
+    "instructor": "Pritom Kundu",
     "mode": "Online Live",
-    "category": "Cancer Bioinformatics",
-    "status": "Upcoming",
-    "featured": false,
-    "scheduleFileName": "Cancer_Bio_Schedule.pdf",
-    "syllabusFileName": "Cancer_Bio_Syllabus.pdf",
-    "whyThisCourse": "Harness TCGA (The Cancer Genome Atlas), cBioPortal, and GEO data to identify prognostic biomarkers, somatic mutations, tumor immune infiltration (TIMER, CIBERSORT), and drug sensitivity correlations.",
-    "forWhomThisCourse": "Oncology researchers, molecular biologists, clinical bioinformaticians, and graduate students working on cancer biomarker discovery and immunology.",
-    "fullDescription": "Harness TCGA (The Cancer Genome Atlas), cBioPortal, and GEO data to identify prognostic biomarkers, somatic mutations, tumor immune infiltration (TIMER, CIBERSORT), and drug sensitivity correlations.",
-    "rating": 4.94,
-    "reviewsCount": 162,
-    "studentsCount": 390,
+    "category": "AI & Vaccine Design",
+    "status": "Ongoing",
+    "featured": true,
+    "scheduleFileName": "",
+    "scheduleFileUrl": "",
+    "syllabusFileName": "",
+    "syllabusFileUrl": "",
+    "whyThisCourse": "Python-Based Vaccine Design: Design Vaccines with Python & AI (5th Batch • Starts 11 Jan 2027). Instructed by Pritom Kundu (B.Pharm, University of Rajshahi; MSc in Drug Design & Discovery, University of Salford, Manchester, UK). Hands-on training combining Python programming and AI workflows for next-generation computational vaccine design.\n\nRegistration Form: https://forms.gle/vWSA1xtxeZcmHD2E7",
+    "forWhomThisCourse": "Students, researchers, and life science graduates in Pharmacy, Biotechnology, Biochemistry, Microbiology, and Bioinformatics interested in Python-based computational vaccinology and AI.\n\nRegister here: https://forms.gle/vWSA1xtxeZcmHD2E7",
+    "fullDescription": "Design Vaccines with Python & AI — 5th Batch live online training led by Pritom Kundu.",
+    "rating": 4.9,
+    "reviewsCount": 15,
+    "studentsCount": 14,
     "prerequisites": [
-      "Introductory genetics & oncology concepts"
+      "Foundational knowledge of biology or immunology",
+      "Personal computer with internet access"
     ],
     "syllabus": [
       {
-        "title": "Module 1: TCGA Pan-Cancer Data Mining",
-        "lecturesCount": 4,
-        "duration": "4 hours",
+        "title": "Module 1: Python Foundations for Computational Vaccinology",
+        "lecturesCount": 2,
+        "duration": "Live Sessions",
         "topics": [
-          "TCGA clinical and RNA-seq counts retrieval",
-          "Survival analysis (Kaplan-Meier, Cox regression)",
-          "cBioPortal oncoprint visualization",
-          "Tumor stage correlation"
+          "Python setup and biological sequence handling",
+          "Antigen sequence retrieval and screening workflows"
         ]
       },
       {
-        "title": "Module 2: Tumor Microenvironment & Immune Infiltration",
-        "lecturesCount": 4,
-        "duration": "4 hours",
+        "title": "Module 2: Epitope Prediction & Multi-Epitope Vaccine Construction",
+        "lecturesCount": 3,
+        "duration": "Live Sessions",
         "topics": [
-          "TIMER2.0, ESTIMATE & CIBERSORT algorithms",
-          "Immune checkpoint gene correlations",
-          "Tumor mutational burden (TMB) calculation",
-          "Neoantigen profiling"
+          "B-cell and T-cell epitope prediction & filtering",
+          "Antigenicity, allergenicity, and toxicity assessment",
+          "Vaccine construct assembly and physicochemical profiling"
         ]
       },
       {
-        "title": "Module 3: Biomarker Validation & Drug Response",
-        "lecturesCount": 4,
-        "duration": "4 hours",
+        "title": "Module 3: AI-Driven Structural Analysis & Manuscript Readiness",
+        "lecturesCount": 3,
+        "duration": "Live Sessions",
         "topics": [
-          "GDSC & CTRP drug sensitivity databases",
-          "IC50 prediction with pRRophetic in R",
-          "Translational medicine report"
+          "AI-assisted structural modelling and receptor docking",
+          "Immune simulation interpretation",
+          "Organizing results and figures for publication"
         ]
       }
     ]
   },
   {
-    "id": "omics-105",
-    "title": "Bulk & Single-Cell RNA-Seq Data Analysis with R & Bioconductor",
-    "thumbnailUrl": "",
-    "thumbnailFileName": "rnaseq_bioconductor_banner.png",
-    "level": "Advanced",
-    "duration": "16 hours",
-    "totalClasses": 16,
-    "totalSeats": 30,
-    "startingDate": "2026-09-20",
-    "lastDateOfRegistration": "2026-09-15",
-    "deadline": "2026-09-15",
-    "courseFee": 125,
-    "currentPrice": 125,
-    "originalPrice": 230,
-    "instructors": "Kazi Fahim, Lead Bioinformatics IT",
-    "instructor": "Kazi Fahim, Lead Bioinformatics IT",
-    "mode": "Online Live",
-    "category": "RNA-Seq Analysis",
-    "status": "Completed",
-    "featured": false,
-    "scheduleFileName": "RNASeq_Schedule.pdf",
-    "syllabusFileName": "RNASeq_Syllabus.pdf",
-    "whyThisCourse": "Hands-on FASTQ quality control (FastQC), alignment with STAR/Hisat2, differential expression analysis with DESeq2/edgeR, volcano plots, PCA, and an introduction to Seurat for scRNA-seq clustering.",
-    "forWhomThisCourse": "Transcriptomics researchers, R programmers, next-generation sequencing (NGS) analysts, and thesis students handling bulk or single-cell RNA-seq datasets.",
-    "fullDescription": "Hands-on FASTQ quality control (FastQC), alignment with STAR/Hisat2, differential expression analysis with DESeq2/edgeR, volcano plots, PCA, and an introduction to Seurat for scRNA-seq clustering.",
-    "rating": 4.97,
-    "reviewsCount": 215,
-    "studentsCount": 510,
-    "prerequisites": [
-      "Basic R programming language familiarity",
-      "Linux command line basics"
-    ],
-    "syllabus": [
-      {
-        "title": "Module 1: Raw Sequencing QC & Alignment",
-        "lecturesCount": 4,
-        "duration": "4 hours",
-        "topics": [
-          "FastQC & Trimmomatic",
-          "Reference genome indexing",
-          "Hisat2 & featureCounts",
-          "Generating count matrix"
-        ]
-      },
-      {
-        "title": "Module 2: DESeq2 Differential Expression",
-        "lecturesCount": 4,
-        "duration": "4 hours",
-        "topics": [
-          "Size factor normalization & dispersion estimation",
-          "Wald test for DEG discovery",
-          "Volcano plots & heatmap visualization",
-          "Batch effect correction with ComBat"
-        ]
-      },
-      {
-        "title": "Module 3: Single-Cell RNA-Seq Introduction",
-        "lecturesCount": 4,
-        "duration": "4 hours",
-        "topics": [
-          "10x Genomics data structure",
-          "Seurat object initialization & filtering",
-          "UMAP/t-SNE cell clustering",
-          "Marker gene discovery"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "omics-106",
-    "title": "AI-Driven Drug Discovery & Deep Learning in Molecular Design",
-    "thumbnailUrl": "",
-    "thumbnailFileName": "ai_drug_discovery_banner.png",
+    "id": "hypothetical-protein-annotation-mxretkj3",
+    "title": "Batch 06: Hypothetical Protein Annotation",
+    "thumbnailUrl": "/assets/aistudio/image-72294af6.png",
+    "thumbnailFileName": "image-72294af6.png",
     "level": "Intermediate",
-    "duration": "12 hours",
-    "totalClasses": 12,
-    "totalSeats": 35,
-    "startingDate": "2026-08-15",
-    "lastDateOfRegistration": "2026-08-10",
-    "deadline": "2026-08-10",
-    "courseFee": 90,
-    "currentPrice": 90,
-    "originalPrice": 170,
-    "instructors": "Abdul Kuddus & Sajib Ghosh",
-    "instructor": "Abdul Kuddus & Sajib Ghosh",
+    "duration": "5 Days (8 Hours Total)",
+    "totalClasses": 5,
+    "totalSeats": 30,
+    "startingDate": "2026-12-24",
+    "lastDateOfRegistration": "",
+    "deadline": "",
+    "courseFee": 1490,
+    "studentFee": 1490,
+    "professionalFee": 1990,
+    "currentPrice": 1490,
+    "originalPrice": 1990,
+    "instructors": "Ruhul Kuddus Shiddiky & Sajib Ghosh",
+    "instructor": "Ruhul Kuddus Shiddiky & Sajib Ghosh",
     "mode": "Online Live",
-    "category": "AI-Driven Drug Discovery",
-    "status": "Completed",
-    "featured": false,
-    "scheduleFileName": "AI_Drug_Discovery_Schedule.pdf",
-    "syllabusFileName": "AI_Drug_Discovery_Syllabus.pdf",
-    "whyThisCourse": "Explore QSAR machine learning models, SMILES molecular featurization with RDKit, Graph Neural Networks (GNNs) for bioactivity prediction, and generative AI for de-novo small molecule design.",
-    "forWhomThisCourse": "Computational chemists, pharmacy students, bioinformaticians, and AI/ML enthusiasts looking to apply Python, RDKit, and deep learning to drug discovery.",
-    "fullDescription": "Explore QSAR machine learning models, SMILES molecular featurization with RDKit, Graph Neural Networks (GNNs) for bioactivity prediction, and generative AI for de-novo small molecule design.",
-    "rating": 4.89,
-    "reviewsCount": 130,
-    "studentsCount": 380,
+    "category": "Protein Annotation & Docking",
+    "status": "Ongoing",
+    "featured": true,
+    "scheduleFileName": "6th_Batch_Hypothetical_Protein_Annotation_Course_Module_Updated.pdf",
+    "scheduleFileUrl": "/assets/aistudio/6th_Batch_Hypothetical_Protein_Annotation_Course_Module_Updated_c9fa551a.pdf",
+    "syllabusFileName": "6th_Batch_Hypothetical_Protein_Annotation_Course_Module_Updated.pdf",
+    "syllabusFileUrl": "/assets/aistudio/6th_Batch_Hypothetical_Protein_Annotation_Course_Module_Updated_c9fa551a.pdf",
+    "whyThisCourse": "Next Generation Hypothetical Protein Annotation & Molecular Docking (5-Day Practical Hands-on Course | 8 Hours Total): From protein sequence analysis to functional interpretation and 3D structural characterisation, covering NCBI Protein, ExPASy ProtParam, CELLO/DeepTMHMM/SignalP, CDD/InterPro/SMART, BLASTp/PSI-BLAST, Clustal Omega & MEGA phylogenetics, PSIPRED/SOPMA, SWISS-MODEL/AlphaFold/ColabFold, SAVES/ProSA/GalaxyRefine, CASTp, AutoDock Vina/PyRx docking, GROMACS MD concepts, and scientific manuscript writing.\n\nRegistration Form: https://forms.gle/BwjwX2uf8iw3cHVk6",
+    "forWhomThisCourse": "Students, thesis researchers, and faculty in Pharmacy, Biochemistry, Biotechnology, Microbiology, and Bioinformatics seeking end-to-end hypothetical protein annotation and publication skills.\n\nRegister here: https://forms.gle/BwjwX2uf8iw3cHVk6",
+    "fullDescription": "5-Day Practical Hands-on Course (8 Hours Total): From protein sequence analysis to functional interpretation and 3D structural characterisation.",
+    "rating": 4.9,
+    "reviewsCount": 20,
+    "studentsCount": 30,
     "prerequisites": [
-      "Basic genetics",
-      "Basic spreadsheet or Python skills"
+      "Basic molecular biology & protein concepts",
+      "Personal laptop or desktop computer"
     ],
     "syllabus": [
       {
-        "title": "Module 1: Cheminformatics & RDKit Featurization",
-        "lecturesCount": 4,
-        "duration": "4 hours",
+        "title": "Class 1: Sequence Retrieval and Initial Characterisation",
+        "lecturesCount": 1,
+        "duration": "2 hours",
         "topics": [
-          "SMILES & SMARTS molecular representation",
-          "Morgan fingerprints & MACCS keys",
-          "ChEMBL bioactivity curation in Python"
+          "Protein sequence retrieval from NCBI Protein in FASTA format",
+          "Physicochemical property analysis via ExPASy ProtParam (pI, instability index, aliphatic index, GRAVY)",
+          "Subcellular localisation, topology & signal peptide prediction (CELLO, DeepTMHMM, SignalP, BUSCA/Hum-mPLoc)"
         ]
       },
       {
-        "title": "Module 2: QSAR Machine Learning Models",
-        "lecturesCount": 4,
-        "duration": "4 hours",
+        "title": "Class 2: Functional Annotation and Homology Searching",
+        "lecturesCount": 1,
+        "duration": "2 hours",
         "topics": [
-          "Random Forest & XGBoost pIC50 regression",
-          "ROC-AUC & R2 model validation",
-          "SHAP molecular feature importance"
+          "Conserved-domain, family & motif analysis (NCBI CDD, InterPro, SMART, GenomeNet)",
+          "Sequence homology analysis via NCBI BLASTp & PSI-BLAST against nr and UniProt/Swiss-Prot",
+          "Distinguishing computational evidence from experimentally confirmed protein functions"
         ]
       },
       {
-        "title": "Module 3: Deep Generative Models for Ligands",
-        "lecturesCount": 4,
-        "duration": "4 hours",
+        "title": "Class 3: Sequence Alignment, Phylogeny and Secondary Structure",
+        "lecturesCount": 1,
+        "duration": "2 hours",
         "topics": [
-          "Graph Neural Networks (GNN) for ADMET",
-          "De-novo ligand generation & docking verification",
-          "Manuscript preparation"
+          "Multiple sequence alignment (MSA) with Clustal Omega",
+          "Phylogenetic tree construction and bootstrap assessment in MEGA",
+          "Secondary structure prediction and comparison using PSIPRED and SOPMA"
+        ]
+      },
+      {
+        "title": "Class 4: 3D Structure Modelling, Validation and Research Reporting",
+        "lecturesCount": 1,
+        "duration": "2 hours",
+        "topics": [
+          "Tertiary (3D) structure prediction via SWISS-MODEL, HHpred, Phyre2, I-TASSER, and AlphaFold / ColabFold",
+          "Structure refinement & quality assessment (GalaxyRefine, SAVES/PROCHECK/ERRAT/Verify3D, ProSA-web)",
+          "Functional-site interpretation using ProFunc, CATH-Gene3D, CASTp 3.0, and UCSF Chimera"
+        ]
+      },
+      {
+        "title": "Class 5: Molecular Docking, Molecular Dynamics and Manuscript Development",
+        "lecturesCount": 1,
+        "duration": "Live Session",
+        "topics": [
+          "Molecular docking and protein-ligand interaction analysis (AutoDock Vina / PyRx, PyMOL, UCSF Chimera, Discovery Studio)",
+          "MD simulation concepts & GROMACS trajectory analysis (RMSD, RMSF, SASA, Rg, DCCM, MM-PBSA/MM-GBSA)",
+          "Scientific manuscript writing, preparation, journal selection, and figure formatting"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "batch-03-bioinformatics-systems-biology",
+    "title": "Batch 03: Bioinformatics & Systems Biology",
+    "thumbnailUrl": "",
+    "thumbnailFileName": "",
+    "level": "Intermediate",
+    "duration": "Completed Cohort",
+    "totalClasses": 12,
+    "totalSeats": 29,
+    "startingDate": "",
+    "lastDateOfRegistration": "",
+    "deadline": "",
+    "courseFee": 2000,
+    "studentFee": 2000,
+    "professionalFee": 3500,
+    "currentPrice": 2000,
+    "originalPrice": 3500,
+    "instructors": "Ruhul Kuddus Shiddiky & Sajib Ghosh",
+    "instructor": "Ruhul Kuddus Shiddiky & Sajib Ghosh",
+    "mode": "Online Live",
+    "category": "Systems Biology",
+    "status": "Completed",
+    "featured": true,
+    "scheduleFileName": "",
+    "scheduleFileUrl": "",
+    "syllabusFileName": "",
+    "syllabusFileUrl": "",
+    "whyThisCourse": "Completed OmicsLab-BD Batch 03 cohort archive with 29 verified participants from Bangladeshi universities and institutes, focusing on bioinformatics workflows, systems biology, and research project mentorship.",
+    "forWhomThisCourse": "Cohort archive for Batch 03 participants in Pharmacy, Biotechnology, Biochemistry, Microbiology, and Genetic Engineering.",
+    "fullDescription": "Completed OmicsLab-BD Batch 03 training cohort archive (29 participants).",
+    "rating": 4.9,
+    "reviewsCount": 29,
+    "studentsCount": 29,
+    "prerequisites": [
+      "Foundational life sciences background"
+    ],
+    "syllabus": [
+      {
+        "title": "Completed Cohort Overview: Bioinformatics & Systems Biology",
+        "lecturesCount": 12,
+        "duration": "Cohort Archive",
+        "topics": [
+          "Biological databases, sequence retrieval, and annotation",
+          "Systems biology & network pharmacology analysis",
+          "Research manuscript structuring and project evaluation"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "batch-02-cadd-network-pharmacology",
+    "title": "Batch 02: CADD & Network Pharmacology",
+    "thumbnailUrl": "",
+    "thumbnailFileName": "",
+    "level": "All Levels",
+    "duration": "Completed Cohort",
+    "totalClasses": 12,
+    "totalSeats": 38,
+    "startingDate": "",
+    "lastDateOfRegistration": "",
+    "deadline": "",
+    "courseFee": 3000,
+    "studentFee": 3000,
+    "professionalFee": 3500,
+    "currentPrice": 3000,
+    "originalPrice": 3500,
+    "instructors": "Ruhul Kuddus Shiddiky & Sajib Ghosh",
+    "instructor": "Ruhul Kuddus Shiddiky & Sajib Ghosh",
+    "mode": "Online Live",
+    "category": "CADD & Network Pharmacology",
+    "status": "Completed",
+    "featured": true,
+    "scheduleFileName": "",
+    "scheduleFileUrl": "",
+    "syllabusFileName": "",
+    "syllabusFileUrl": "",
+    "whyThisCourse": "Completed OmicsLab-BD Batch 02 cohort archive with 38 verified participants across university students and faculty, covering computer-aided drug design, docking, and network pharmacology.",
+    "forWhomThisCourse": "Cohort archive for Batch 02 participants across Pharmacy and Life Science disciplines.",
+    "fullDescription": "Completed OmicsLab-BD Batch 02 training cohort archive (38 participants).",
+    "rating": 4.9,
+    "reviewsCount": 38,
+    "studentsCount": 38,
+    "prerequisites": [
+      "Foundational life sciences background"
+    ],
+    "syllabus": [
+      {
+        "title": "Completed Cohort Overview: CADD & Network Pharmacology",
+        "lecturesCount": 12,
+        "duration": "Cohort Archive",
+        "topics": [
+          "Phytochemical screening and ADMET profiling",
+          "Target intersection and PPI network construction",
+          "Molecular docking and interaction visualization"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "batch-01-bioinformatics-cadd",
+    "title": "Batch 01: Bioinformatics & Computational Drug Discovery",
+    "thumbnailUrl": "",
+    "thumbnailFileName": "",
+    "level": "Beginner to Intermediate",
+    "duration": "Completed Cohort",
+    "totalClasses": 12,
+    "totalSeats": 31,
+    "startingDate": "",
+    "lastDateOfRegistration": "",
+    "deadline": "",
+    "courseFee": 2000,
+    "studentFee": 2000,
+    "professionalFee": 3500,
+    "currentPrice": 2000,
+    "originalPrice": 3500,
+    "instructors": "Ruhul Kuddus Shiddiky & Sajib Ghosh",
+    "instructor": "Ruhul Kuddus Shiddiky & Sajib Ghosh",
+    "mode": "Online Live",
+    "category": "Bioinformatics",
+    "status": "Completed",
+    "featured": true,
+    "scheduleFileName": "",
+    "scheduleFileUrl": "",
+    "syllabusFileName": "",
+    "syllabusFileUrl": "",
+    "whyThisCourse": "Founding OmicsLab-BD Batch 01 cohort archive with 31 verified participants introducing hands-on bioinformatics, computational drug discovery, and collaborative research project training.",
+    "forWhomThisCourse": "Cohort archive for Batch 01 participants who pioneered the OmicsLab-BD research community.",
+    "fullDescription": "Completed OmicsLab-BD Batch 01 training cohort archive (31 participants).",
+    "rating": 4.9,
+    "reviewsCount": 31,
+    "studentsCount": 31,
+    "prerequisites": [
+      "Foundational life sciences background"
+    ],
+    "syllabus": [
+      {
+        "title": "Completed Cohort Overview: Bioinformatics & Drug Discovery",
+        "lecturesCount": 12,
+        "duration": "Cohort Archive",
+        "topics": [
+          "Foundations of bioinformatics databases and sequence analysis",
+          "Protein-ligand docking fundamentals",
+          "Transition to collaborative research projects"
         ]
       }
     ]

@@ -1,72 +1,71 @@
-# Deploying OmicsLab-bd to cPanel (Node.js App + MySQL Database)
+# OmicsLab-bd — Firebase Cloud + Custom Domain & Hosting Migration Guide
 
-This project is pre-configured with an Express + `mysql2` backend (`server.ts`) and automatic MySQL table creation & initial seeding (`src/server/db.ts` and `database/schema.sql`).
+Your application is now wired directly to **Firebase Authentication** and **Cloud Firestore**:
+- **Firebase Project ID**: `burnished-buckeye-bln7n`
+- **Firestore Database ID**: `ai-studio-omicslabbdonline-4104e7d0-e3d9-4223-bcbf-d5d6a649e950`
+- **Authorized Admin Google Accounts**: `azizulsheikh2003@gmail.com`, `omicslabbd@gmail.com`, `admin@omicslab-bd.org`
 
----
-
-## Step 1: Create Your MySQL Database & User in cPanel
-
-1. Log in to your **cPanel** dashboard.
-2. Open **MySQL® Database Wizard** (under the *Databases* section).
-3. **Create a Database**: e.g., `cpaneluser_omicsdb`
-4. **Create a Database User**: e.g., `cpaneluser_omicsuser` and set a strong password.
-5. **Add User to Database**: Check **ALL PRIVILEGES** and click **Make Changes**.
-6. *(Optional)* Open **phpMyAdmin**, select your new database (`cpaneluser_omicsdb`), click the **Import** tab, and upload `database/schema.sql` (or click the **MySQL .sql** button in the Admin Panel navbar to download it).
-   - *Note*: Even if you skip importing `schema.sql` in phpMyAdmin, the Node.js server (`src/server/db.ts`) will **automatically create all 4 tables** (`courses`, `students`, `publications`, `researchers`) and **seed the initial records** the first time it starts!
+Because your database and authentication live in Google Firebase Cloud, migrating this project to your own hosting provider (cPanel, VPS, Vercel, Netlify, or Cloudflare Pages) and custom domain is much simpler—you **do not** need to set up or maintain a MySQL server if you use Firebase!
 
 ---
 
-## Step 2: Build the Application
+## Step 1: Authorize Your Custom Domain in Firebase Console (CRITICAL)
 
-Before uploading to cPanel (or via SSH/Terminal on cPanel), run:
+When you move the website to your own domain (for example, `omicslab-bd.org` or `www.omicslab-bd.org`), Firebase Google Sign-In needs to know that your domain is trusted:
 
-```bash
-npm install
-npm run build:cpanel
-```
-
-This generates:
-- `dist/` — The compiled React frontend assets.
-- `server.js` — The compiled Node.js Express + MySQL production server.
+1. Open the [Google Firebase Console](https://console.firebase.google.com/project/burnished-buckeye-bln7n/authentication/settings).
+2. Select your project: **`burnished-buckeye-bln7n`**.
+3. In the left sidebar, click **Build → Authentication → Settings → Authorized domains**.
+4. Click **Add domain** and enter your custom domain (e.g., `omicslab-bd.org` and `www.omicslab-bd.org`).
+5. *(Optional)* If you also want Email/Password sign-in in addition to Google Sign-In, go to **Authentication → Sign-in method**, click **Add new provider**, and enable **Email/Password**.
 
 ---
 
-## Step 3: Configure "Setup Node.js App" in cPanel
+## Step 2: Keep `firebase-applet-config.json` in Your Project
 
-1. In cPanel, open **Setup Node.js App** (under the *Software* section) and click **Create Application**.
-2. Set the following fields:
-   - **Node.js version**: `20.x` or `22.x` (recommended)
-   - **Application mode**: `Production`
-   - **Application root**: Path to the folder where you uploaded the project files (e.g., `omicslab-app`)
-   - **Application URL**: Your domain (e.g., `omicslab-bd.org`)
-   - **Application startup file**: `server.js` (if you ran `npm run build:cpanel`) or `server.ts`
-3. Scroll down to **Environment variables** and add:
-   - `NODE_ENV` = `production`
-   - `DB_HOST` = `localhost`
-   - `DB_PORT` = `3306`
-   - `DB_NAME` = `cpaneluser_omicsdb` *(your cPanel database name)*
-   - `DB_USER` = `cpaneluser_omicsuser` *(your cPanel MySQL username)*
-   - `DB_PASSWORD` = `your_mysql_password` *(your cPanel MySQL password)*
-4. Click **Create** / **Save**, then click **Run NPM Install** (if you didn't upload `node_modules`), and click **Restart**.
+Your Firebase connection settings (`apiKey`, `projectId`, `firestoreDatabaseId`, `authDomain`) are stored in `/firebase-applet-config.json` and automatically bundled into the frontend build (`dist/`) when you run `npm run build` or `npm run build:cpanel`.
+
+You do **not** need to change anything in `firebase-applet-config.json` when moving to your own hosting—your website will automatically connect to the exact same Firebase Firestore database and Authentication service from anywhere in the world.
 
 ---
 
-## Step 4: Verify Database Connection
+## Step 3: Deploying to Your Hosting Provider & Domain
 
-Visit `https://your-domain.com/api/db-status` in your browser. You will see:
+Because Firebase handles your database and authentication directly from the client SDK, you have **two ways** to host the website on your cPanel or web hosting:
 
-```json
-{
-  "engine": "mysql",
-  "connected": true,
-  "host": "localhost",
-  "database": "cpaneluser_omicsdb",
-  "error": null,
-  "counts": {
-    "courses": 6,
-    "students": 6,
-    "publications": 6,
-    "researchers": 10
-  }
-}
-```
+### Option A: Pure Static Hosting on cPanel (`public_html`) — Easiest & Fastest
+You don't even need a Node.js server running if you use Firebase!
+1. On your computer (or here before downloading), run:
+   ```bash
+   npm run build
+   ```
+2. Open your **`dist/`** folder.
+3. Upload the contents of the **`dist/`** folder directly into your cPanel **`public_html/`** directory.
+4. Create a `.htaccess` file inside `public_html/` so direct links like `/admin`, `/courses`, and `/publications` route to `index.html`:
+   ```apache
+   <IfModule mod_rewrite.c>
+     RewriteEngine On
+     RewriteBase /
+     RewriteRule ^index\.html$ - [L]
+     RewriteCond %{REQUEST_FILENAME} !-f
+     RewriteCond %{REQUEST_FILENAME} !-d
+     RewriteRule . /index.html [L]
+   </IfModule>
+   ```
+
+### Option B: Node.js App Hosting on cPanel (`Setup Node.js App`)
+If you prefer to run the included Express server (`server.js`):
+1. Upload the project folder (including `dist/`, `server.js`, `package.json`, `firebase-applet-config.json`, and `data/`) to `/home/YOUR_CPANEL_USER/omicslab-app`.
+2. In **cPanel → Setup Node.js App**:
+   - **Application root**: `omicslab-app`
+   - **Application startup file**: `server.js`
+3. Click **Run NPM Install** and **Start App**.
+
+---
+
+## Step 4: Managing Your Data in Firebase & Admin Panel
+
+1. Visit `https://yourdomain.com/admin`.
+2. Click **"Sign In with Google (Firebase Admin)"** and sign in with **`azizulsheikh2003@gmail.com`** or **`omicslabbd@gmail.com`**.
+3. On your first sign-in, the app automatically seeds your initial Courses, Publications, Researchers, and Student records into your live Firestore database if the collections are empty.
+4. Any Course, Student status (`Enroll` → `Current` → `Alumni`), Publication, or Researcher you add/edit/delete in `/admin` is immediately saved to Firebase Cloud Firestore (`burnished-buckeye-bln7n`).

@@ -26,7 +26,7 @@ export const AboutUsView: React.FC<AboutUsViewProps> = ({
             <span>Back to Home</span>
           </button>
           <div className="flex items-center gap-2 text-xs font-semibold text-slate-500">
-            <span>OmicsLab-bd</span>
+            <span>OmicsLab-BD</span>
             <span>/</span>
             <span className="text-slate-800">About Us</span>
           </div>
@@ -40,23 +40,31 @@ export const AboutUsView: React.FC<AboutUsViewProps> = ({
           </div>
 
           <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-slate-900 tracking-tight mb-4">
-            About OmicsLab-bd
+            About OmicsLab-BD
           </h1>
 
-          <p className="text-base sm:text-lg text-slate-600 leading-relaxed max-w-3xl mb-8">
-            Founded by <strong>Abdul Kuddus (B.Pharm, M.Pharm)</strong> and <strong>Sajib Ghosh (B.Pharm, M.Pharm)</strong>, OmicsLab-bd bridges the gap between molecular biology and high-performance computational modeling. We equip students, pharmacy graduates, and bio-researchers with the exact dry-lab capabilities needed to publish in top international SCI/Scopus indexed journals.
-          </p>
+          <div className="space-y-4 max-w-3xl mb-8 text-base sm:text-lg text-slate-600 leading-relaxed">
+            <p>
+              <strong>OmicsLab-BD</strong> is a research-driven educational platform committed to advancing knowledge and practical expertise in bioinformatics, computational biology, and drug discovery.
+            </p>
+            <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
+              We specialize in delivering hands-on, research-oriented training in Computer-Aided Drug Design (CADD) and DFT, Network Pharmacology and System Biology, Cancer Bioinformatics, RNA-seq Data Analysis, and Artificial Intelligence in Bioinformatics Research. Through practical learning and real-world research applications, we aim to equip aspiring researchers and professionals with the skills to explore scientific challenges and contribute to innovation.
+            </p>
+            <div className="inline-block px-3.5 py-1.5 rounded-lg bg-blue-50 border border-blue-200 text-blue-700 font-extrabold text-xs sm:text-sm tracking-wider uppercase">
+              Unlock. Explore. Discover.
+            </div>
+          </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 pt-6 border-t border-slate-100">
             <div>
-              <div className="text-3xl font-extrabold text-green-600 tabular-nums">750+</div>
-              <div className="text-xs font-bold text-slate-900 mt-1">Researchers Trained</div>
-              <div className="text-[11px] text-slate-500">Across 6 specialized cohorts in Bangladesh & abroad.</div>
+              <div className="text-3xl font-extrabold text-green-600 tabular-nums">98+</div>
+              <div className="text-xs font-bold text-slate-900 mt-1">Participants Trained</div>
+              <div className="text-[11px] text-slate-500">Across Batch 01–03 cohorts, with Batch 04–06 ongoing.</div>
             </div>
             <div>
-              <div className="text-3xl font-extrabold text-blue-600 tabular-nums">14+</div>
+              <div className="text-3xl font-extrabold text-blue-600 tabular-nums">5</div>
               <div className="text-xs font-bold text-slate-900 mt-1">Peer-Reviewed Papers</div>
-              <div className="text-[11px] text-slate-500">Published in Frontiers, Nature Scientific Reports, etc.</div>
+              <div className="text-[11px] text-slate-500">Published in international peer-reviewed journals (2026).</div>
             </div>
             <div>
               <div className="text-3xl font-extrabold text-emerald-600 tabular-nums">100%</div>
@@ -74,17 +82,25 @@ export const AboutUsView: React.FC<AboutUsViewProps> = ({
               <Target className="w-6 h-6" />
             </div>
             <h3 className="text-xl font-bold text-slate-900 mb-2">Our Mission</h3>
-            <p className="text-xs sm:text-sm text-slate-600 leading-relaxed mb-4">
-              To democratize cutting-edge bioinformatics and rational drug discovery tools for South Asian scholars, enabling high-impact discoveries from home laptops without relying on multimillion-dollar wet-lab infrastructure.
-            </p>
+            <div className="space-y-3 text-xs sm:text-sm text-slate-600 leading-relaxed mb-4">
+              <p>
+                To make advanced computational research education accessible through practical, hands-on, and research-driven training. We strive to empower students, aspiring researchers, and professionals with the knowledge, technical skills, and scientific mindset needed to address complex Biomedical challenges.
+              </p>
+              <p>
+                Beyond training, we identify promising learners from each batch through performance-based assignment evaluations and provide selected participants with opportunities to join our ongoing research projects, gain collaborative research experience, and contribute to scientific publications.
+              </p>
+              <p className="font-semibold text-slate-800">
+                We are committed to bridging the gap between theoretical knowledge and real-world Bioinformatics research, transforming learners into skilled and independent researchers.
+              </p>
+            </div>
             <ul className="space-y-2 text-xs text-slate-700">
               <li className="flex items-center gap-2">
                 <CheckCircle2 className="w-4 h-4 text-green-600" />
-                <span>Hands-on mastery over CADD, DFT, and RNA-Seq pipelines</span>
+                <span>Practical, hands-on, and research-driven computational education</span>
               </li>
               <li className="flex items-center gap-2">
                 <CheckCircle2 className="w-4 h-4 text-green-600" />
-                <span>Publication-grade mentoring from dataset to peer review</span>
+                <span>Assignment evaluations linking top learners to live publications</span>
               </li>
             </ul>
           </div>
@@ -95,17 +111,25 @@ export const AboutUsView: React.FC<AboutUsViewProps> = ({
               <Eye className="w-6 h-6" />
             </div>
             <h3 className="text-xl font-bold text-slate-900 mb-2">Our Vision</h3>
-            <p className="text-xs sm:text-sm text-slate-600 leading-relaxed mb-4">
-              To position Bangladesh as a globally recognized computational bioinformatics hub, translating regional natural biodiversity into novel therapeutic candidates for global health challenges.
-            </p>
+            <div className="space-y-3 text-xs sm:text-sm text-slate-600 leading-relaxed mb-4">
+              <p>
+                To establish OmicsLab-BD as a recognized platform for advancing Bioinformatics research and fostering a globally connected community of skilled researchers, innovators, and scientific thinkers.
+              </p>
+              <p>
+                We aspire to create an ecosystem where knowledge transcends traditional learning, enabling individuals to transform scientific curiosity into meaningful research, innovative solutions, and valuable scientific contributions. By promoting research excellence, interdisciplinary collaboration, and continuous skill development, we aim to empower the next generation of researchers to address emerging challenges in biomedical and pharmaceutical sciences.
+              </p>
+              <p className="font-semibold text-blue-900">
+                We envision a future where learning leads to research, research drives innovation, and innovation contributes to scientific advancement and global impact.
+              </p>
+            </div>
             <ul className="space-y-2 text-xs text-slate-700">
               <li className="flex items-center gap-2">
                 <CheckCircle2 className="w-4 h-4 text-blue-600" />
-                <span>Creating open-source chemical space repositories</span>
+                <span>Advancing bioinformatics research & building a global research community</span>
               </li>
               <li className="flex items-center gap-2">
                 <CheckCircle2 className="w-4 h-4 text-blue-600" />
-                <span>Mentoring students into funded international Ph.D. scholarships</span>
+                <span>Translating scientific curiosity into research, innovation, and publications</span>
               </li>
             </ul>
           </div>
@@ -133,7 +157,7 @@ export const AboutUsView: React.FC<AboutUsViewProps> = ({
             <div>
               <h4 className="font-bold text-slate-900 text-sm mb-1">Ethical Publication Practice</h4>
               <p className="leading-relaxed">
-                We strictly oppose predatory publishing. All OmicsLab-bd research output is targeted exclusively at established Clarivate and PubMed indexed journals.
+                We strictly oppose predatory publishing. All OmicsLab-BD research output is targeted exclusively at established Clarivate and PubMed indexed journals.
               </p>
             </div>
           </div>
@@ -143,7 +167,7 @@ export const AboutUsView: React.FC<AboutUsViewProps> = ({
         <div className="flex flex-col sm:flex-row items-center justify-between gap-4 p-8 rounded-2xl bg-gradient-to-r from-blue-600 to-green-600 text-white">
           <div>
             <h3 className="text-xl font-bold mb-1">Join the Next Live Training Cohort</h3>
-            <p className="text-xs text-blue-100">Seats are limited to 25 researchers per group to ensure 1-on-1 mentorship.</p>
+            <p className="text-xs text-blue-100">Cohort seats are capped for personalized 1-on-1 mentorship.</p>
           </div>
           <div className="flex items-center gap-3 shrink-0">
             <button

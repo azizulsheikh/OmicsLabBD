@@ -4,16 +4,10 @@ import {
   X, 
   User, 
   ChevronDown, 
-  ChevronRight, 
-  BookOpen, 
   Users, 
   FlaskConical, 
-  FileText, 
-  Info, 
-  ShieldCheck, 
   GraduationCap, 
   LogIn, 
-  ExternalLink,
   Code2,
   Atom,
   Dna,
@@ -97,12 +91,12 @@ export const Navbar: React.FC<NavbarProps> = ({
               <div className="w-9 h-9 rounded-full overflow-hidden flex items-center justify-center shrink-0 border border-slate-200/90 shadow-xs group-hover:scale-105 transition-transform bg-white">
                 <img
                   src="/assets/aistudio/a695d13e-f81c-4e9d-b540-4fac69933d35_e74163d0.png"
-                  alt="OmicsLab-bd Logo"
+                  alt="OmicsLab-BD Logo"
                   className="w-full h-full object-cover"
                 />
               </div>
               <span className="text-xl font-extrabold tracking-tight text-slate-900 group-hover:text-blue-600 transition-colors whitespace-nowrap">
-                OmicsLab-<span className="text-green-600 font-bold">bd</span>
+                OmicsLab-<span className="text-green-600 font-bold">BD</span>
               </span>
             </div>
           </div>
@@ -196,7 +190,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                     className="w-full text-left px-4 py-1.5 text-xs font-medium text-slate-700 hover:bg-blue-50 hover:text-blue-600 flex items-center gap-2"
                   >
                     <span className="w-1.5 h-1.5 rounded-full bg-green-600" />
-                    <span>Founder (Abdul Kuddus)</span>
+                    <span>Founder (Ruhul Kuddus Shiddiky)</span>
                   </button>
                   <button
                     onClick={() => handleLinkClick('community', 'admin-cofounder')}
@@ -204,13 +198,6 @@ export const Navbar: React.FC<NavbarProps> = ({
                   >
                     <span className="w-1.5 h-1.5 rounded-full bg-blue-600" />
                     <span>Co-Founder (Sajib Ghosh)</span>
-                  </button>
-                  <button
-                    onClick={() => handleLinkClick('community', 'admin-it')}
-                    className="w-full text-left px-4 py-1.5 text-xs font-medium text-slate-700 hover:bg-blue-50 hover:text-blue-600 flex items-center gap-2"
-                  >
-                    <span className="w-1.5 h-1.5 rounded-full bg-slate-500" />
-                    <span>IT Team</span>
                   </button>
 
                   <div className="border-t border-slate-100 my-1" />
@@ -255,34 +242,20 @@ export const Navbar: React.FC<NavbarProps> = ({
               </button>
 
               {activeDesktopDropdown === 'research' && (
-                <div className="absolute top-full left-0 w-64 bg-white border border-blue-100 rounded-xl shadow-lg py-2 animate-in fade-in slide-in-from-top-1 duration-150 z-50">
+                <div className="absolute top-full left-0 w-72 bg-white border border-blue-100 rounded-xl shadow-lg py-2 animate-in fade-in slide-in-from-top-1 duration-150 z-50">
                   <button
-                    onClick={() => handleLinkClick('research-team', 'cadd')}
+                    onClick={() => handleLinkClick('research-team', 'members')}
                     className="w-full text-left px-4 py-2 text-xs font-medium text-slate-700 hover:bg-blue-50 hover:text-blue-600 flex items-center gap-2"
                   >
-                    <Atom className="w-3.5 h-3.5 text-blue-600 shrink-0" />
-                    <span>Project 1 (CADD)</span>
+                    <Dna className="w-3.5 h-3.5 text-blue-600 shrink-0" />
+                    <span className="truncate">Project Members</span>
                   </button>
                   <button
-                    onClick={() => handleLinkClick('research-team', 'network-pharmacology')}
-                    className="w-full text-left px-4 py-2 text-xs font-medium text-slate-700 hover:bg-blue-50 hover:text-blue-600 flex items-center gap-2"
-                  >
-                    <Dna className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
-                    <span>Project 2 (Network Pharmacology)</span>
-                  </button>
-                  <button
-                    onClick={() => handleLinkClick('research-team', 'cancer-bioinformatics')}
+                    onClick={() => handleLinkClick('research-team', 'administrators')}
                     className="w-full text-left px-4 py-2 text-xs font-medium text-slate-700 hover:bg-blue-50 hover:text-blue-600 flex items-center gap-2"
                   >
                     <FlaskConical className="w-3.5 h-3.5 text-rose-600 shrink-0" />
-                    <span>Project 3 (Cancer Bioinformatics)</span>
-                  </button>
-                  <button
-                    onClick={() => handleLinkClick('research-team', 'microarray')}
-                    className="w-full text-left px-4 py-2 text-xs font-medium text-slate-700 hover:bg-blue-50 hover:text-blue-600 flex items-center gap-2"
-                  >
-                    <Binary className="w-3.5 h-3.5 text-indigo-600 shrink-0" />
-                    <span>Project 4 (Microarray Data Analysis)</span>
+                    <span className="truncate">Project Administrator</span>
                   </button>
                 </div>
               )}
@@ -363,7 +336,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                 <div className="absolute right-0 mt-2 w-64 bg-white border border-blue-100 rounded-xl shadow-xl py-3 z-50 animate-in fade-in slide-in-from-top-2 duration-150">
                   <div className="px-4 pb-3 border-b border-slate-100">
                     <p className="text-xs font-bold text-slate-900">Student & Researcher Portal</p>
-                    <p className="text-[11px] text-slate-500">OmicsLab-bd Computational Cloud</p>
+                    <p className="text-[11px] text-slate-500">OmicsLab-BD Computational Cloud</p>
                   </div>
                   <div className="py-1">
                     <button
@@ -385,18 +358,6 @@ export const Navbar: React.FC<NavbarProps> = ({
                     >
                       <GraduationCap className="w-4 h-4 text-green-600" />
                       <span>Create Student Account</span>
-                    </button>
-                  </div>
-                  <div className="border-t border-slate-100 pt-1 mt-1">
-                    <button
-                      onClick={() => {
-                        setProfileMenuOpen(false);
-                        handleLinkClick('admin');
-                      }}
-                      className="w-full text-left px-4 py-2 text-xs font-mono font-medium text-slate-600 hover:bg-slate-50 hover:text-slate-900 flex items-center gap-2"
-                    >
-                      <ShieldCheck className="w-4 h-4 text-slate-500" />
-                      <span>Course Admin Console (/admin)</span>
                     </button>
                   </div>
                 </div>
@@ -483,19 +444,13 @@ export const Navbar: React.FC<NavbarProps> = ({
                           onClick={() => handleLinkClick('community', 'admin-founder')}
                           className="w-full text-left py-1 px-2 rounded hover:bg-blue-50 hover:text-blue-700 block"
                         >
-                          • Founder (Abdul Kuddus)
+                          • Founder (Ruhul Kuddus Shiddiky)
                         </button>
                         <button
                           onClick={() => handleLinkClick('community', 'admin-cofounder')}
                           className="w-full text-left py-1 px-2 rounded hover:bg-blue-50 hover:text-blue-700 block"
                         >
                           • Co-Founder (Sajib Ghosh)
-                        </button>
-                        <button
-                          onClick={() => handleLinkClick('community', 'admin-it')}
-                          className="w-full text-left py-1 px-2 rounded hover:bg-blue-50 hover:text-blue-700 block"
-                        >
-                          • IT Team
                         </button>
                       </div>
                     </div>
@@ -531,32 +486,20 @@ export const Navbar: React.FC<NavbarProps> = ({
                 {expandedMobileMenus.includes('research') && (
                   <div className="pl-6 pr-2 py-1 space-y-1 text-xs text-slate-600 border-l-2 border-indigo-100 ml-4">
                     <button
-                      onClick={() => handleLinkClick('research-team', 'cadd')}
+                      onClick={() => handleLinkClick('research-team', 'members')}
                       className="w-full text-left py-1.5 px-2 rounded hover:bg-blue-50 hover:text-blue-700 block"
                     >
-                      Project 1 (CADD)
+                      Project Members
                     </button>
                     <button
-                      onClick={() => handleLinkClick('research-team', 'network-pharmacology')}
+                      onClick={() => handleLinkClick('research-team', 'administrators')}
                       className="w-full text-left py-1.5 px-2 rounded hover:bg-blue-50 hover:text-blue-700 block"
                     >
-                      Project 2 (Network Pharmacology)
+                      Project Administrator
                     </button>
-                    <button
-                      onClick={() => handleLinkClick('research-team', 'cancer-bioinformatics')}
-                      className="w-full text-left py-1.5 px-2 rounded hover:bg-blue-50 hover:text-blue-700 block"
-                    >
-                      Project 3 (Cancer Bioinformatics)
-                    </button>
-                    <button
-                      onClick={() => handleLinkClick('research-team', 'microarray')}
-                      className="w-full text-left py-1.5 px-2 rounded hover:bg-blue-50 hover:text-blue-700 block"
-                    >
-                      Project 4 (Microarray Data Analysis)
-                    </button>
-                  </div>
-                )}
               </div>
+                )}
+                </div>
 
               {/* 5. Publications Accordion */}
               <div>
@@ -622,18 +565,10 @@ export const Navbar: React.FC<NavbarProps> = ({
               >
                 Register Account
               </button>
-              <button
-                onClick={() => {
-                  setMobileDrawerOpen(false);
-                  handleLinkClick('admin');
-                }}
-                className="w-full py-2 text-center text-slate-500 hover:text-slate-800 font-mono text-[11px]"
-              >
-                Course Admin Console (/admin)
-              </button>
             </div>
           </div>
       )}
     </header>
   );
 };
+                

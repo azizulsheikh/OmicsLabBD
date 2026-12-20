@@ -4,37 +4,37 @@ import { BookOpen, GraduationCap, Trophy, Users } from 'lucide-react';
 export const StatsSection: React.FC = () => {
   const stats = [
     {
-      id: 'students',
-      label: 'Active Students',
-      value: '500+',
-      description: 'Enrolled in 2026 live cohorts',
+      id: 'participants',
+      label: 'Cohort Participants',
+      value: '98+',
+      description: 'Across Batch 01–03 in Bangladesh',
       icon: Users,
       iconBg: 'bg-blue-100',
       iconColor: 'text-blue-600'
     },
     {
-      id: 'instructors',
-      label: 'Expert Instructors',
-      value: '10+',
-      description: 'Senior engineers & researchers',
+      id: 'cohorts',
+      label: 'Training Batches',
+      value: '6',
+      description: 'Batch 01–03 completed, 04–06 ongoing',
       icon: GraduationCap,
       iconBg: 'bg-emerald-100',
       iconColor: 'text-emerald-700'
     },
     {
-      id: 'courses',
-      label: 'Specialized Courses',
-      value: '50+',
-      description: 'From foundational to advanced',
+      id: 'topics',
+      label: 'Training Topics',
+      value: '10',
+      description: 'CADD, DFT, RNA-Seq, AI & more',
       icon: BookOpen,
       iconBg: 'bg-sky-100',
       iconColor: 'text-sky-600'
     },
     {
-      id: 'completion',
-      label: 'Completion Rate',
-      value: '98%',
-      description: 'Supported with live 1-on-1 labs',
+      id: 'publications',
+      label: 'Published Papers',
+      value: '5',
+      description: 'Verified 2026 peer-reviewed articles',
       icon: Trophy,
       iconBg: 'bg-green-100',
       iconColor: 'text-green-700'

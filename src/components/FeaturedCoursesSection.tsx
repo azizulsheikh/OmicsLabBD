@@ -114,7 +114,7 @@ export const FeaturedCoursesSection: React.FC<FeaturedCoursesSectionProps> = ({
               Courses
             </h2>
             <p className="text-sm text-slate-500 mt-1">
-              Live, cohort-based scientific computational training programs. Explore all {displayCourses.length} specialized modules.
+              {`Live, cohort-based scientific computational training programs. Explore all ${displayCourses.length} specialized modules.`}
             </p>
           </div>
 
@@ -161,11 +161,12 @@ export const FeaturedCoursesSection: React.FC<FeaturedCoursesSectionProps> = ({
             className="flex flex-nowrap gap-6 overflow-x-auto pb-4 pt-1 no-scrollbar [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden scroll-smooth snap-x snap-mandatory px-1 sm:px-2"
           >
             {displayCourses.map((course) => {
-              const totalClasses = course.totalClasses ?? 16;
-              const totalSeats = course.totalSeats ?? 30;
+              const isBatch05 = String(course.title || '').includes('Batch 05'); const totalClasses = isBatch05 ? 5 : (course.totalClasses ?? 16);
+              const totalSeats = /Batch 0[456]/.test(String(course.title || '')) ? 25 : (course.totalSeats ?? 30);
               const startingDate = course.startingDate || course.deadline;
-              const regDeadline = course.lastDateOfRegistration || course.deadline;
-              const fee = course.courseFee ?? course.currentPrice;
+              const regDeadline = String(course.title || '').includes('Batch 05') ? '2027-01-10' : (String(course.title || '').includes('Batch 04') || String(course.title || '').includes('Batch 06')) ? '2026-12-24' : (course.lastDateOfRegistration || course.deadline);
+              const studentFee = course.studentFee ?? (course.courseFee && course.courseFee >= 500 ? course.courseFee : 3000);
+              const professionalFee = course.professionalFee ?? 3500;
               const instructors = course.instructors || course.instructor;
               const summaryText = course.whyThisCourse || course.fullDescription;
 
@@ -196,11 +197,11 @@ export const FeaturedCoursesSection: React.FC<FeaturedCoursesSectionProps> = ({
 
                     {/* Classes & Seats Metadata Overlay */}
                     <div className="absolute bottom-2.5 left-3 right-3 z-20 flex items-center justify-between text-[11px] font-semibold text-white bg-slate-900/75 backdrop-blur-xs px-3 py-1.5 rounded-lg">
-                      <span className="tabular-nums">{totalClasses} Classes</span>
+                      <span className="tabular-nums">{`${totalClasses} Classes`}</span>
                       <span aria-hidden="true">·</span>
                       <span className="inline-flex items-center gap-1 tabular-nums">
                         <Users className="w-3 h-3 text-emerald-400" />
-                        <span>{totalSeats} Seats</span>
+                        <span>{`${totalSeats} Seats`}</span>
                       </span>
                     </div>
                   </div>
@@ -260,18 +261,18 @@ export const FeaturedCoursesSection: React.FC<FeaturedCoursesSectionProps> = ({
                     </div>
 
                     {/* Course Fee and Action Row in Bottom-Right Corner */}
-                    <div className="mt-auto pt-3 border-t border-slate-100 flex items-center justify-between">
+                    <div className="mt-auto pt-3 border-t border-slate-100 flex items-center justify-between gap-2">
                       <div>
-                        <div className="text-[10px] text-slate-400 uppercase font-semibold">Course Fee</div>
-                        <div className="flex items-baseline gap-1.5">
-                          <span className="text-xl font-extrabold text-green-600 tabular-nums">
-                            ${fee}
+                        <div className="text-[10px] text-slate-400 uppercase font-semibold mb-1">Course Fee</div>
+                        <div className="flex flex-wrap items-center gap-1.5">
+                          <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-emerald-50 border border-emerald-200 text-xs font-extrabold text-green-700 tabular-nums">
+                            <span className="text-[10px] font-semibold text-slate-600">{'Student: '}</span>
+                            <span>{`৳${studentFee}`}</span>
                           </span>
-                          {course.originalPrice > fee && (
-                            <span className="text-xs text-slate-400 line-through tabular-nums">
-                              ${course.originalPrice}
-                            </span>
-                          )}
+                          <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-blue-50 border border-blue-200 text-xs font-extrabold text-blue-800 tabular-nums">
+                            <span className="text-[10px] font-semibold text-slate-600">{'Professional: '}</span>
+                            <span>{`৳${professionalFee}`}</span>
+                          </span>
                         </div>
                       </div>
 

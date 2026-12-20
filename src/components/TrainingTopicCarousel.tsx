@@ -6,6 +6,10 @@ import {
   FlaskConical, 
   Binary, 
   Cpu, 
+  BarChart3,
+  Code2,
+  Microscope,
+  Activity,
   ChevronLeft, 
   ChevronRight, 
   ArrowUpRight,
@@ -122,6 +126,66 @@ const TOPIC_CARDS: TopicCardItem[] = [
       iconColor: 'text-cyan-700',
       gradient: 'from-cyan-500/10 to-blue-500/10'
     }
+  },
+  {
+    id: 'topic-7',
+    title: 'Statistical Data Analysis',
+    shortDesc: 'Comprehensive biostatistical modeling, hypothesis testing, epidemiological survey collection, regression analysis, and publication-grade scientific graphing.',
+    tools: ['IBM SPSS', 'Graph Pad Prism', 'Kobo Toolbox', 'Origin'],
+    icon: BarChart3,
+    colorScheme: {
+      bg: 'bg-white',
+      border: 'border-amber-100 hover:border-amber-400',
+      badge: 'bg-amber-50 text-amber-700',
+      iconBg: 'bg-amber-100',
+      iconColor: 'text-amber-600',
+      gradient: 'from-amber-500/10 to-orange-500/10'
+    }
+  },
+  {
+    id: 'topic-8',
+    title: 'R and Python for Bioinformatics',
+    shortDesc: 'Hands-on computational scripting in R and Python for biological sequence analysis, genomic data wrangling, visualization, and automated bioinformatics pipelines.',
+    tools: ['Python', 'R', 'BioPython', 'Bioconductor'],
+    icon: Code2,
+    colorScheme: {
+      bg: 'bg-white',
+      border: 'border-violet-100 hover:border-violet-400',
+      badge: 'bg-violet-50 text-violet-700',
+      iconBg: 'bg-violet-100',
+      iconColor: 'text-violet-600',
+      gradient: 'from-violet-500/10 to-indigo-500/10'
+    }
+  },
+  {
+    id: 'topic-9',
+    title: 'Next Gen. Hypothetical Protein Annotation',
+    shortDesc: 'Next-generation functional annotation of hypothetical proteins using sequence homology, domain/motif analysis, structure prediction, and molecular docking.',
+    tools: ['InterProScan', 'BLASTp', 'AlphaFold', 'ProtParam'],
+    icon: Microscope,
+    colorScheme: {
+      bg: 'bg-white',
+      border: 'border-teal-100 hover:border-teal-400',
+      badge: 'bg-teal-50 text-teal-700',
+      iconBg: 'bg-teal-100',
+      iconColor: 'text-teal-600',
+      gradient: 'from-teal-500/10 to-emerald-500/10'
+    }
+  },
+  {
+    id: 'topic-10',
+    title: 'Systematic Pan Cancer Characterization',
+    shortDesc: 'Systematic pan-cancer characterization across TCGA cohorts: mutation, expression, copy-number, immune infiltration, and survival analysis.',
+    tools: ['TCGA', 'cBioPortal', 'GEPIA2', 'TIMER 2.0'],
+    icon: Activity,
+    colorScheme: {
+      bg: 'bg-white',
+      border: 'border-purple-100 hover:border-purple-400',
+      badge: 'bg-purple-50 text-purple-700',
+      iconBg: 'bg-purple-100',
+      iconColor: 'text-purple-600',
+      gradient: 'from-purple-500/10 to-rose-500/10'
+    }
   }
 ];
 
@@ -186,7 +250,7 @@ export const TrainingTopicCarousel: React.FC<TrainingTopicCarouselProps> = ({
             Specialized Training Topics
           </h2>
           <p className="text-xs sm:text-sm text-slate-500 mt-1">
-            Navigate through our 6 industry-standard computational biology modules using the left and right controls.
+            Navigate through our 10 industry-standard computational biology modules using the left and right controls.
           </p>
         </div>
 
@@ -237,7 +301,7 @@ export const TrainingTopicCarousel: React.FC<TrainingTopicCarouselProps> = ({
                       <Icon className="w-6 h-6" />
                     </div>
                     <span className="text-[11px] font-mono font-bold text-slate-400">
-                      0{index + 1}
+                      {String(index + 1).padStart(2, '0')}
                     </span>
                   </div>
 

@@ -13,7 +13,11 @@ const TOPICS = [
   'Network Pharmacology and Systems Biology',
   'Cancer Bioinformatics',
   'RNA-Seq Data Analysis',
-  'AI-Driven Drug Discovery'
+  'AI-Driven Drug Discovery',
+  'Statistical Data Analysis',
+  'R and Python for Bioinformatics',
+  'Next Gen. Hypothetical Protein Annotation',
+  'Systematic Pan Cancer Characterization'
 ];
 
 export const Hero: React.FC<HeroProps> = ({
@@ -68,15 +72,6 @@ export const Hero: React.FC<HeroProps> = ({
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <div className="max-w-4xl mx-auto flex flex-col items-center text-center">
-          
-          {/* Live Cohort Announcement Badge */}
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-blue-200 text-xs font-semibold shadow-2xs mb-6">
-            <span className="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse" />
-            <span className="font-bold text-slate-800">From Data to Discovery</span>
-            <span className="text-slate-300">|</span>
-            <span className="text-emerald-700 font-semibold">2026 Admissions Open</span>
-          </div>
-
           {/* Static Heading */}
           <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-extrabold text-slate-900 tracking-tight leading-[1.2] mb-3">
             Advanced Online Training on
@@ -95,8 +90,7 @@ export const Hero: React.FC<HeroProps> = ({
 
           {/* Subtext */}
           <p className="text-base sm:text-lg text-slate-600 leading-relaxed mb-8 max-w-2xl mx-auto">
-            Empowering South Asian researchers, pharmacy graduates, and bio-scientists with
-            world-class computational drug discovery, quantum DFT, molecular dynamics, and multi-omics pipelines.
+            Empowering aspiring bioinformatics enthusiasts through practical learning, Bioinformatics innovation, and scientific discovery.
           </p>
 
           {/* Action Buttons */}

@@ -52,7 +52,7 @@ export const PublicationModal: React.FC<PublicationModalProps> = ({
             {publication.projectDomain}
           </span>
           <span className="text-xs text-slate-400 font-mono">
-            Year: {publication.year}
+            {`Year: ${publication.year}`}
           </span>
         </div>
 
@@ -63,8 +63,8 @@ export const PublicationModal: React.FC<PublicationModalProps> = ({
 
         {/* Authors */}
         <div className="text-xs text-slate-700 font-medium mb-3">
-          <strong className="text-slate-900">Authors: </strong>
-          {publication.authors}
+          <strong className="text-slate-900">{'Authors: '}</strong>
+          <span>{publication.authors}</span>
         </div>
 
         {/* Journal and Metrics */}

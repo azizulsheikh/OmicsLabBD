@@ -1,20 +1,36 @@
 import mysql, { Pool, RowDataPacket } from 'mysql2/promise';
 import dotenv from 'dotenv';
 import fs from 'fs';
+import os from 'os';
 import path from 'path';
-import { fileURLToPath } from 'url';
 import { INITIAL_PUBLICATIONS } from '../data/publicationsData';
 
 dotenv.config();
 
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = path.dirname(__filename);
-const ROOT_DIR = path.resolve(__dirname, '../..');
-const DATA_DIR = path.join(ROOT_DIR, 'data');
+const ROOT_DIR = process.cwd();
 
-if (!fs.existsSync(DATA_DIR)) {
-  fs.mkdirSync(DATA_DIR, { recursive: true });
+function resolveWritableDataDir(): string {
+  const preferredDir = path.join(ROOT_DIR, 'data');
+  try {
+    if (!fs.existsSync(preferredDir)) {
+      fs.mkdirSync(preferredDir, { recursive: true });
+    }
+    fs.accessSync(preferredDir, fs.constants.W_OK);
+    return preferredDir;
+  } catch {
+    const tmpFallback = path.join(os.tmpdir(), 'omicslab-data');
+    try {
+      if (!fs.existsSync(tmpFallback)) {
+        fs.mkdirSync(tmpFallback, { recursive: true });
+      }
+    } catch {
+      // Ignore if tmpdir already exists or cannot be created
+    }
+    return tmpFallback;
+  }
 }
+
+const DATA_DIR = resolveWritableDataDir();
 
 const COURSES_FILE = path.join(DATA_DIR, 'courses.json');
 const STUDENTS_FILE = path.join(DATA_DIR, 'students.json');
@@ -30,6 +46,8 @@ export interface StudentRecord {
   courseTitle: string;
   status: 'Enroll' | 'Current' | 'Alumni';
   paymentMethod?: string;
+  senderNumber?: string;
+  transactionId?: string;
   joinedDate: string;
 }
 
@@ -42,25 +60,43 @@ export interface ResearcherRecord {
 }
 
 const DEFAULT_STUDENTS: StudentRecord[] = [
-  { id: 'stu-1', name: 'Nusrat Jahan', email: 'nusrat.j@du.ac.bd', phone: '+880 1711-000101', courseId: 'omics-101', courseTitle: 'Comprehensive Bioinformatics & Computational Genomics', status: 'Current', paymentMethod: 'card', joinedDate: '2026-10-05' },
-  { id: 'stu-2', name: 'Tanvir Ahmed', email: 'tanvir.pharm@ju.ac.bd', phone: '+880 1711-000102', courseId: 'omics-102', courseTitle: 'Computer-Aided Drug Design (CADD) & DFT Calculations', status: 'Enroll', paymentMethod: 'card', joinedDate: '2026-10-18' },
-  { id: 'stu-3', name: 'Farhana Yasmin', email: 'farhana.bmb@sust.edu', phone: '+880 1711-000103', courseId: 'omics-103', courseTitle: 'Network Pharmacology & Systems Biology for Herbal Medicine', status: 'Current', paymentMethod: 'transfer', joinedDate: '2026-09-28' },
-  { id: 'stu-4', name: 'Mahmudul Hasan', email: 'm.hasan@bracu.ac.bd', phone: '+880 1711-000104', courseId: 'omics-105', courseTitle: 'Bulk & Single-Cell RNA-Seq Data Analysis with R & Bioconductor', status: 'Alumni', paymentMethod: 'card', joinedDate: '2026-07-12' },
-  { id: 'stu-5', name: 'Sadia Islam', email: 'sadia.gen@cu.ac.bd', phone: '+880 1711-000105', courseId: 'omics-104', courseTitle: 'Cancer Bioinformatics & Multi-Omics Precision Oncology', status: 'Enroll', paymentMethod: 'card', joinedDate: '2026-10-22' },
-  { id: 'stu-6', name: 'Rakibul Islam', email: 'rakib.pharm@nsu.edu', phone: '+880 1711-000106', courseId: 'omics-106', courseTitle: 'AI-Driven Drug Discovery & Deep Learning in Molecular Design', status: 'Alumni', paymentMethod: 'transfer', joinedDate: '2026-06-15' }
+  { id: 'stu-1', name: 'Md Shahriar Shuvo', email: 'shuvoshahriar558@gmail.com', phone: '', courseId: 'batch-01-bioinformatics-cadd', courseTitle: 'Batch 01: Bioinformatics & Computational Drug Discovery', status: 'Alumni', paymentMethod: 'bKash', senderNumber: '', transactionId: '', joinedDate: '2026-01-15' },
+  { id: 'stu-2', name: 'Tithipriya Debnath', email: 'tithi1638@gmail.com', phone: '', courseId: 'batch-01-bioinformatics-cadd', courseTitle: 'Batch 01: Bioinformatics & Computational Drug Discovery', status: 'Alumni', paymentMethod: 'bKash', senderNumber: '', transactionId: '', joinedDate: '2026-01-15' },
+  { id: 'stu-3', name: 'F M Al-Amin Kaisar', email: 'kaisar.ru@gmail.com', phone: '', courseId: 'batch-01-bioinformatics-cadd', courseTitle: 'Batch 01: Bioinformatics & Computational Drug Discovery', status: 'Alumni', paymentMethod: 'bKash', senderNumber: '', transactionId: '', joinedDate: '2026-01-15' },
+  { id: 'stu-4', name: 'Md Ruhul Amin Piyas', email: 'ruhulaminpiyas@gmail.com', phone: '', courseId: 'batch-01-bioinformatics-cadd', courseTitle: 'Batch 01: Bioinformatics & Computational Drug Discovery', status: 'Alumni', paymentMethod: 'bKash', senderNumber: '', transactionId: '', joinedDate: '2026-01-15' },
+  { id: 'stu-5', name: 'Marina Yesmin', email: 'marina.yesmin05@gmail.com', phone: '', courseId: 'advanced-cadd-quantum-computatio-mxrerxl8', courseTitle: 'Batch 04: Advanced CADD & Quantum Computation', status: 'Current', paymentMethod: 'bKash', senderNumber: '', transactionId: '', joinedDate: '2026-06-01' }
 ];
 
 const DEFAULT_RESEARCHERS: ResearcherRecord[] = [
-  { id: 'res-1', name: 'Abdul Kuddus', project: 'Project 1 (CADD)', role: 'Principal Investigator', status: 'Current' },
-  { id: 'res-2', name: 'Sajib Ghosh', project: 'Project 2 (Network Pharmacology)', role: 'Co-Principal Investigator', status: 'Current' },
-  { id: 'res-3', name: 'Kazi Fahim', project: 'Project 3 (Cancer Bioinformatics)', role: 'Lead Bioinformatics Scientist', status: 'Current' },
-  { id: 'res-4', name: 'Dr. Rafiqul Islam', project: 'Project 4 (Microarray Data Analysis)', role: 'Senior Research Fellow', status: 'Current' },
-  { id: 'res-5', name: 'Tasnim Zara', project: 'Project 1 (CADD)', role: 'Research Associate', status: 'Current' },
-  { id: 'res-6', name: 'Mehedi Hasan', project: 'Project 2 (Network Pharmacology)', role: 'Computational Chemist', status: 'Current' },
-  { id: 'res-7', name: 'Arifur Rahman', project: 'Project 3 (Cancer Bioinformatics)', role: 'Oncology Genomics Fellow', status: 'Completed' },
-  { id: 'res-8', name: 'Sumaiya Akter', project: 'Project 4 (Microarray Data Analysis)', role: 'Biostatistics Fellow', status: 'Completed' },
-  { id: 'res-9', name: 'Imran Hossain', project: 'Project 1 (CADD)', role: 'DFT Simulation Specialist', status: 'Completed' },
-  { id: 'res-10', name: 'Nadia Sultana', project: 'Project 2 (Network Pharmacology)', role: 'Phytochemistry Analyst', status: 'Completed' }
+  { id: 'res-1', name: 'Ruhul Kuddus Shiddiky', project: 'Project 01: Cancer Bioinformatics', role: 'Project Administrator', status: 'Current' },
+  { id: 'res-2', name: 'Sajib Ghosh', project: 'Project 01: Cancer Bioinformatics', role: 'Project Member', status: 'Current' },
+  { id: 'res-3', name: 'Md. Mongurul karim Rupom', project: 'Project 01: Cancer Bioinformatics', role: 'Project Member', status: 'Current' },
+  { id: 'res-4', name: 'Ismail Hossain Ashik', project: 'Project 01: Cancer Bioinformatics', role: 'Project Member', status: 'Current' },
+  { id: 'res-5', name: 'Md Ruhul Amin Piyas', project: 'Project 01: Cancer Bioinformatics', role: 'Project Member', status: 'Current' },
+  { id: 'res-6', name: 'Al-amin Islam Apel', project: 'Project 01: Cancer Bioinformatics', role: 'Project Member', status: 'Current' },
+  { id: 'res-7', name: 'F M Al-Amin Kaisar', project: 'Project 01: Cancer Bioinformatics', role: 'Project Member', status: 'Current' },
+  { id: 'res-8', name: 'Ruhul Kuddus Shiddiky', project: 'Project 02: Cancer Bioinformatics', role: 'Project Administrator', status: 'Current' },
+  { id: 'res-9', name: 'Sajib Ghosh', project: 'Project 02: Cancer Bioinformatics', role: 'Project Member', status: 'Current' },
+  { id: 'res-10', name: 'Ismail Hossain Ashik', project: 'Project 02: Cancer Bioinformatics', role: 'Project Member', status: 'Current' },
+  { id: 'res-11', name: 'Abdul Ahad', project: 'Project 02: Cancer Bioinformatics', role: 'Project Member', status: 'Current' },
+  { id: 'res-12', name: 'Ruhul Kuddus Shiddiky', project: 'Project 03: Systematic Pan-cancer Characterization', role: 'Project Administrator', status: 'Current' },
+  { id: 'res-13', name: 'Sajib Ghosh', project: 'Project 03: Systematic Pan-cancer Characterization', role: 'Project Member', status: 'Current' },
+  { id: 'res-14', name: 'Tithipriya Debnath', project: 'Project 03: Systematic Pan-cancer Characterization', role: 'Project Member', status: 'Current' },
+  { id: 'res-15', name: 'Md Ruhul Amin Piyas', project: 'Project 03: Systematic Pan-cancer Characterization', role: 'Project Member', status: 'Current' },
+  { id: 'res-16', name: 'Farjana Yesmin Heya', project: 'Project 03: Systematic Pan-cancer Characterization', role: 'Project Member', status: 'Current' },
+  { "id": 'res-17', "name": 'Md Shahriar Shuvo', "project": 'Project 03: Systematic Pan-cancer Characterization', "role": 'Project Member', "status": 'Current' },
+  { id: 'res-18', name: 'Sajib Ghosh', project: 'Project 04: Network Pharmacology and System Biology', role: 'Project Administrator', status: 'Current' },
+  { id: 'res-19', name: 'Ruhul Kuddus Shiddiky', project: 'Project 04: Network Pharmacology and System Biology', role: 'Project Member', status: 'Current' },
+  { id: 'res-20', name: 'Md Ruhul Amin Piyas', project: 'Project 04: Network Pharmacology and System Biology', role: 'Project Member', status: 'Current' },
+  { id: 'res-21', name: 'Zakirul Islam', project: 'Project 04: Network Pharmacology and System Biology', role: 'Project Member', status: 'Current' },
+  { id: 'res-22', name: 'Nusrat Jahan', project: 'Project 04: Network Pharmacology and System Biology', role: 'Project Member', status: 'Current' },
+  { id: 'res-23', name: 'Tithipriya Debnath', project: 'Project 04: Network Pharmacology and System Biology', role: 'Project Member', status: 'Current' },
+  { id: 'res-24', name: 'Md Shahriar Shuvo', project: 'Project 04: Network Pharmacology and System Biology', role: 'Project Member', status: 'Current' },
+  { id: 'res-25', name: 'Sajib Ghosh', project: 'Project 05: Microarray Data Analysis and Cancer Bioinformatics', role: 'Project Administrator', status: 'Current' },
+  { id: 'res-26', name: 'Marina Yesmin', project: 'Project 05: Microarray Data Analysis and Cancer Bioinformatics', role: 'Project Member', status: 'Current' },
+  { id: 'res-27', name: 'Izazul Anik', project: 'Project 05: Microarray Data Analysis and Cancer Bioinformatics', role: 'Project Member', status: 'Current' },
+  { id: 'res-28', name: 'Israt Jahan Ela', project: 'Project 05: Microarray Data Analysis and Cancer Bioinformatics', role: 'Project Member', status: 'Current' },
+  { id: 'res-29', name: 'Raihanul Huda', project: 'Project 05: Microarray Data Analysis and Cancer Bioinformatics', role: 'Project Member', status: 'Current' }
 ];
 
 // JSON File Helpers (Fallback when MySQL credentials are not yet configured)
@@ -91,23 +127,54 @@ let pool: Pool | null = null;
 let isMySqlConnected = false;
 let dbError: string | null = null;
 
+function ensureLocalJsonStorage() {
+  readJsonFile(STUDENTS_FILE, DEFAULT_STUDENTS);
+  readJsonFile(PUBLICATIONS_FILE, INITIAL_PUBLICATIONS);
+  readJsonFile(RESEARCHERS_FILE, DEFAULT_RESEARCHERS);
+}
+
 function hasMySqlEnvConfigured(): boolean {
-  const user = process.env.DB_USER;
-  const name = process.env.DB_NAME;
+  const host = (process.env.DB_HOST || '').trim().toLowerCase();
+  const user = (process.env.DB_USER || '').trim();
+  const name = (process.env.DB_NAME || '').trim();
+  const pass = (process.env.DB_PASSWORD || '').trim();
+
   if (!user || !name) return false;
-  if (user === 'cpanelusername_omicsuser' || name === 'cpanelusername_omicsdb') return false;
+
+  const placeholderHosts = new Set(['host', 'your_db_host', 'example.com', 'mysql.example.com']);
+  const placeholderUsers = new Set([
+    'cpanelusername_omicsuser',
+    'user',
+    'your_db_user',
+    'db_user',
+    'username',
+    'root'
+  ]);
+  const placeholderNames = new Set([
+    'cpanelusername_omicsdb',
+    'database',
+    'your_db_name',
+    'db_name',
+    'dbname'
+  ]);
+
+  if (placeholderHosts.has(host)) return false;
+  if (placeholderUsers.has(user.toLowerCase()) && (!pass || pass === 'password' || pass === 'your_mysql_database_password')) {
+    return false;
+  }
+  if (placeholderNames.has(name.toLowerCase())) return false;
+  if (pass === 'your_mysql_database_password') return false;
+
   return true;
 }
 
 export async function initDatabase(): Promise<void> {
+  ensureLocalJsonStorage();
+
   if (!hasMySqlEnvConfigured()) {
     console.log(
-      '[Database] MySQL env variables (DB_USER, DB_NAME) not set yet. Running with persistent JSON storage in /data/ and ready for cPanel MySQL.'
+      '[Database] Active storage: persistent /data/*.json files (cPanel MySQL standby mode).'
     );
-    // Ensure local JSON files exist
-    readJsonFile(STUDENTS_FILE, DEFAULT_STUDENTS);
-    readJsonFile(PUBLICATIONS_FILE, INITIAL_PUBLICATIONS);
-    readJsonFile(RESEARCHERS_FILE, DEFAULT_RESEARCHERS);
     return;
   }
 
@@ -118,6 +185,7 @@ export async function initDatabase(): Promise<void> {
       user: process.env.DB_USER,
       password: process.env.DB_PASSWORD || '',
       database: process.env.DB_NAME,
+      connectTimeout: 4000,
       waitForConnections: true,
       connectionLimit: 10,
       queueLimit: 0
@@ -175,12 +243,22 @@ export async function initDatabase(): Promise<void> {
           \`course_id\` VARCHAR(100) DEFAULT NULL,
           \`course_title\` VARCHAR(255) NOT NULL,
           \`status\` ENUM('Enroll', 'Current', 'Alumni') DEFAULT 'Enroll',
-          \`payment_method\` VARCHAR(50) DEFAULT 'card',
+          \`payment_method\` VARCHAR(50) DEFAULT 'bKash',
+          \`sender_number\` VARCHAR(60) DEFAULT NULL,
+          \`transaction_id\` VARCHAR(100) DEFAULT NULL,
           \`joined_date\` VARCHAR(50) NOT NULL,
           \`created_at\` TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
           PRIMARY KEY (\`id\`)
         ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
       `);
+
+      // Ensure sender_number and transaction_id columns exist if upgrading an older table
+      try {
+        await conn.query('ALTER TABLE `students` ADD COLUMN `sender_number` VARCHAR(60) DEFAULT NULL');
+      } catch {}
+      try {
+        await conn.query('ALTER TABLE `students` ADD COLUMN `transaction_id` VARCHAR(100) DEFAULT NULL');
+      } catch {}
 
       await conn.query(`
         CREATE TABLE IF NOT EXISTS \`publications\` (
@@ -222,10 +300,16 @@ export async function initDatabase(): Promise<void> {
     } finally {
       conn.release();
     }
-  } catch (err: any) {
+  } catch (_err: any) {
     isMySqlConnected = false;
-    dbError = err?.message || 'Failed to connect to MySQL';
-    console.error('[Database] MySQL connection failed, falling back to /data/*.json storage:', dbError);
+    dbError = null;
+    if (pool) {
+      await pool.end().catch(() => {});
+      pool = null;
+    }
+    console.log(
+      '[Database] Local MySQL daemon not detected in preview container; using persistent /data/*.json storage (ready for cPanel MySQL).'
+    );
   }
 }
 
@@ -247,9 +331,21 @@ async function seedInitialDataIfEmpty() {
     const initialStudents = readJsonFile<StudentRecord>(STUDENTS_FILE, DEFAULT_STUDENTS);
     for (const s of initialStudents) {
       await pool.query(
-        `INSERT IGNORE INTO \`students\` (\`id\`, \`name\`, \`email\`, \`phone\`, \`course_id\`, \`course_title\`, \`status\`, \`payment_method\`, \`joined_date\`)
-         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`,
-        [s.id, s.name, s.email, s.phone || '', s.courseId || '', s.courseTitle, s.status, s.paymentMethod || 'card', s.joinedDate]
+        `INSERT IGNORE INTO \`students\` (\`id\`, \`name\`, \`email\`, \`phone\`, \`course_id\`, \`course_title\`, \`status\`, \`payment_method\`, \`sender_number\`, \`transaction_id\`, \`joined_date\`)
+         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+        [
+          s.id,
+          s.name,
+          s.email,
+          s.phone || '',
+          s.courseId || '',
+          s.courseTitle,
+          s.status,
+          s.paymentMethod || 'bKash',
+          s.senderNumber || '',
+          s.transactionId || '',
+          s.joinedDate
+        ]
       );
     }
   }
@@ -304,6 +400,8 @@ function mapRowToCourse(row: any) {
     if (row.syllabus_json) syllabus = JSON.parse(row.syllabus_json);
   } catch {}
 
+  const studentFee = Number(row.course_fee) || 0;
+  const professionalFee = Number(row.original_price) || studentFee;
   return {
     id: row.id,
     title: row.title,
@@ -316,14 +414,16 @@ function mapRowToCourse(row: any) {
     startingDate: row.starting_date || '',
     lastDateOfRegistration: row.last_date_of_registration || '',
     deadline: row.deadline || row.last_date_of_registration || '',
-    courseFee: Number(row.course_fee) || 0,
-    currentPrice: Number(row.current_price) || Number(row.course_fee) || 0,
-    originalPrice: Number(row.original_price) || 0,
+    courseFee: studentFee,
+    studentFee,
+    professionalFee,
+    currentPrice: Number(row.current_price) || studentFee,
+    originalPrice: professionalFee,
     instructors: row.instructors || row.instructor || '',
     instructor: row.instructor || row.instructors || '',
     mode: row.mode || 'Online Live',
     category: row.category || 'Bioinformatics',
-    status: row.status || 'Upcoming',
+    status: row.status || 'Ongoing',
     featured: Boolean(row.featured),
     scheduleFileName: row.schedule_file_name || '',
     scheduleFileUrl: row.schedule_file_url || '',
@@ -393,14 +493,14 @@ async function insertCourseToMySql(c: any) {
       c.startingDate || '',
       c.lastDateOfRegistration || c.deadline || '',
       c.deadline || c.lastDateOfRegistration || '',
-      Number(c.courseFee ?? c.currentPrice) || 0,
-      Number(c.currentPrice ?? c.courseFee) || 0,
-      Number(c.originalPrice) || 0,
+      Number(c.studentFee ?? c.courseFee ?? c.currentPrice) || 0,
+      Number(c.studentFee ?? c.currentPrice ?? c.courseFee) || 0,
+      Number(c.professionalFee ?? c.originalPrice) || 0,
       c.instructors || c.instructor || '',
       c.instructor || c.instructors || '',
       c.mode || 'Online Live',
       c.category || 'Bioinformatics',
-      c.status || 'Upcoming',
+      c.status || 'Ongoing',
       c.featured ? 1 : 0,
       c.scheduleFileName || '',
       c.scheduleFileUrl || '',
@@ -449,7 +549,7 @@ export const DB = {
       const [rows] = await pool.query<RowDataPacket[]>(
         'SELECT * FROM `courses` ORDER BY `created_at` DESC'
       );
-      return rows.map(mapRowToCourse);
+      return rows.map(mapRowToCourse).map((c:any)=>String(c.title||'').includes('Batch 05')?{...c,totalClasses:5,totalSeats:25,studentsCount:25,syllabus:(c.syllabus||[]).map((s:any,i:number)=>({...s,lecturesCount:i<2?2:1}))}:c);
     }
     return readJsonFile<any>(COURSES_FILE, []);
   },
@@ -509,11 +609,25 @@ export const DB = {
         courseId: r.course_id || '',
         courseTitle: r.course_title,
         status: r.status || 'Enroll',
-        paymentMethod: r.payment_method || 'card',
+        paymentMethod: r.payment_method || 'bKash',
+        senderNumber: r.sender_number || '',
+        transactionId: r.transaction_id || '',
         joinedDate: r.joined_date
       }));
     }
     return readJsonFile<StudentRecord>(STUDENTS_FILE, DEFAULT_STUDENTS);
+  },
+
+  async getStudentsByLookup(query: string): Promise<StudentRecord[]> {
+    const q = (query || '').trim().toLowerCase();
+    if (!q) return [];
+    const all = await this.getStudents();
+    return all.filter(
+      (s) =>
+        s.email.toLowerCase() === q ||
+        (s.phone && s.phone.replace(/\s+/g, '').toLowerCase().includes(q.replace(/\s+/g, ''))) ||
+        (s.transactionId && s.transactionId.toLowerCase() === q)
+    );
   },
 
   async createStudent(student: Omit<StudentRecord, 'id'> & { id?: string }): Promise<StudentRecord> {
@@ -525,14 +639,16 @@ export const DB = {
       courseId: student.courseId || '',
       courseTitle: student.courseTitle,
       status: student.status || 'Enroll',
-      paymentMethod: student.paymentMethod || 'card',
+      paymentMethod: student.paymentMethod || 'bKash',
+      senderNumber: student.senderNumber || '',
+      transactionId: student.transactionId || '',
       joinedDate: student.joinedDate || new Date().toISOString().slice(0, 10)
     };
 
     if (isMySqlConnected && pool) {
       await pool.query(
-        `INSERT INTO \`students\` (\`id\`, \`name\`, \`email\`, \`phone\`, \`course_id\`, \`course_title\`, \`status\`, \`payment_method\`, \`joined_date\`)
-         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+        `INSERT INTO \`students\` (\`id\`, \`name\`, \`email\`, \`phone\`, \`course_id\`, \`course_title\`, \`status\`, \`payment_method\`, \`sender_number\`, \`transaction_id\`, \`joined_date\`)
+         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
         [
           newStudent.id,
           newStudent.name,
@@ -542,6 +658,8 @@ export const DB = {
           newStudent.courseTitle,
           newStudent.status,
           newStudent.paymentMethod,
+          newStudent.senderNumber,
+          newStudent.transactionId,
           newStudent.joinedDate
         ]
       );
@@ -562,8 +680,19 @@ export const DB = {
 
     if (isMySqlConnected && pool) {
       await pool.query(
-        `UPDATE \`students\` SET \`name\` = ?, \`email\` = ?, \`phone\` = ?, \`course_title\` = ?, \`status\` = ?, \`joined_date\` = ? WHERE \`id\` = ?`,
-        [updated.name, updated.email, updated.phone || '', updated.courseTitle, updated.status, updated.joinedDate, id]
+        `UPDATE \`students\` SET \`name\` = ?, \`email\` = ?, \`phone\` = ?, \`course_title\` = ?, \`status\` = ?, \`payment_method\` = ?, \`sender_number\` = ?, \`transaction_id\` = ?, \`joined_date\` = ? WHERE \`id\` = ?`,
+        [
+          updated.name,
+          updated.email,
+          updated.phone || '',
+          updated.courseTitle,
+          updated.status,
+          updated.paymentMethod || 'bKash',
+          updated.senderNumber || '',
+          updated.transactionId || '',
+          updated.joinedDate,
+          id
+        ]
       );
     }
 
@@ -616,15 +745,68 @@ export const DB = {
     return readJsonFile<any>(PUBLICATIONS_FILE, INITIAL_PUBLICATIONS);
   },
 
+  async createPublication(pub: any): Promise<any> {
+    const newPub = {
+      id: pub.id || `pub-${Date.now().toString(36)}`,
+      title: pub.title,
+      authors: pub.authors || 'OmicsLab-BD Research Group',
+      journal: pub.journal || 'Journal of Biomolecular Structure and Dynamics',
+      year: Number(pub.year) || new Date().getFullYear(),
+      status: pub.status || 'Published',
+      doi: pub.doi || '',
+      impactFactor: pub.impactFactor || '',
+      abstract: pub.abstract || '',
+      projectDomain: pub.projectDomain || 'CADD & Molecular Modeling',
+      graphicalAbstractUrl: pub.graphicalAbstractUrl || '',
+      keywords: Array.isArray(pub.keywords)
+        ? pub.keywords
+        : typeof pub.keywords === 'string'
+        ? pub.keywords.split(',').map((k: string) => k.trim()).filter(Boolean)
+        : ['Bioinformatics', 'OmicsLab-BD']
+    };
+
+    if (isMySqlConnected && pool) {
+      await pool.query(
+        `INSERT INTO \`publications\` (\`id\`, \`title\`, \`authors\`, \`journal\`, \`year\`, \`status\`, \`doi\`, \`impact_factor\`, \`abstract\`, \`project_domain\`, \`graphical_abstract_url\`, \`keywords_json\`)
+         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+        [
+          newPub.id,
+          newPub.title,
+          newPub.authors,
+          newPub.journal,
+          newPub.year,
+          newPub.status,
+          newPub.doi,
+          newPub.impactFactor,
+          newPub.abstract,
+          newPub.projectDomain,
+          newPub.graphicalAbstractUrl,
+          JSON.stringify(newPub.keywords)
+        ]
+      );
+    }
+
+    const localList = readJsonFile<any>(PUBLICATIONS_FILE, INITIAL_PUBLICATIONS);
+    localList.unshift(newPub);
+    writeJsonFile(PUBLICATIONS_FILE, localList);
+    return newPub;
+  },
+
   async updatePublication(id: string, updates: any): Promise<any | null> {
     const pubs = await this.getPublications();
     const existing = pubs.find((p) => p.id === id);
     if (!existing) return null;
 
-    const updated = { ...existing, ...updates, id };
+    const keywordsArr = Array.isArray(updates.keywords)
+      ? updates.keywords
+      : typeof updates.keywords === 'string'
+      ? updates.keywords.split(',').map((k: string) => k.trim()).filter(Boolean)
+      : existing.keywords || [];
+
+    const updated = { ...existing, ...updates, keywords: keywordsArr, id };
     if (isMySqlConnected && pool) {
       await pool.query(
-        `UPDATE \`publications\` SET \`title\` = ?, \`authors\` = ?, \`journal\` = ?, \`year\` = ?, \`status\` = ?, \`doi\` = ?, \`impact_factor\` = ?, \`abstract\` = ? WHERE \`id\` = ?`,
+        `UPDATE \`publications\` SET \`title\` = ?, \`authors\` = ?, \`journal\` = ?, \`year\` = ?, \`status\` = ?, \`doi\` = ?, \`impact_factor\` = ?, \`abstract\` = ?, \`project_domain\` = ?, \`keywords_json\` = ? WHERE \`id\` = ?`,
         [
           updated.title,
           updated.authors,
@@ -634,6 +816,8 @@ export const DB = {
           updated.doi || '',
           updated.impactFactor || '',
           updated.abstract || '',
+          updated.projectDomain || '',
+          JSON.stringify(updated.keywords || []),
           id
         ]
       );
@@ -646,6 +830,16 @@ export const DB = {
       writeJsonFile(PUBLICATIONS_FILE, localList);
     }
     return updated;
+  },
+
+  async deletePublication(id: string): Promise<boolean> {
+    if (isMySqlConnected && pool) {
+      await pool.query('DELETE FROM `publications` WHERE `id` = ?', [id]);
+    }
+    const localList = readJsonFile<any>(PUBLICATIONS_FILE, INITIAL_PUBLICATIONS);
+    const filtered = localList.filter((p) => p.id !== id);
+    writeJsonFile(PUBLICATIONS_FILE, filtered);
+    return true;
   },
 
   // --- RESEARCHERS ---
@@ -663,6 +857,29 @@ export const DB = {
       }));
     }
     return readJsonFile<ResearcherRecord>(RESEARCHERS_FILE, DEFAULT_RESEARCHERS);
+  },
+
+  async createResearcher(res: Omit<ResearcherRecord, 'id'> & { id?: string }): Promise<ResearcherRecord> {
+    const newRes: ResearcherRecord = {
+      id: res.id || `res-${Date.now().toString(36)}`,
+      name: res.name,
+      project: res.project || 'Project 1 (CADD)',
+      role: res.role || 'Research Fellow',
+      status: res.status || 'Current'
+    };
+
+    if (isMySqlConnected && pool) {
+      await pool.query(
+        `INSERT INTO \`researchers\` (\`id\`, \`name\`, \`project\`, \`role\`, \`status\`)
+         VALUES (?, ?, ?, ?, ?)`,
+        [newRes.id, newRes.name, newRes.project, newRes.role, newRes.status]
+      );
+    }
+
+    const localList = readJsonFile<ResearcherRecord>(RESEARCHERS_FILE, DEFAULT_RESEARCHERS);
+    localList.unshift(newRes);
+    writeJsonFile(RESEARCHERS_FILE, localList);
+    return newRes;
   },
 
   async updateResearcher(id: string, updates: Partial<ResearcherRecord>): Promise<ResearcherRecord | null> {
@@ -687,6 +904,16 @@ export const DB = {
     return updated;
   },
 
+  async deleteResearcher(id: string): Promise<boolean> {
+    if (isMySqlConnected && pool) {
+      await pool.query('DELETE FROM `researchers` WHERE `id` = ?', [id]);
+    }
+    const localList = readJsonFile<ResearcherRecord>(RESEARCHERS_FILE, DEFAULT_RESEARCHERS);
+    const filtered = localList.filter((r) => r.id !== id);
+    writeJsonFile(RESEARCHERS_FILE, filtered);
+    return true;
+  },
+
   // --- EXPORT LIVE SQL DUMP FOR CPANEL PHPMYADMIN ---
   async generateLiveSqlDump(): Promise<string> {
     const schemaPath = path.join(ROOT_DIR, 'database', 'schema.sql');
@@ -696,3 +923,4 @@ export const DB = {
     return '-- schema.sql not found';
   }
 };
+

@@ -76,14 +76,22 @@ export const OverviewSection: React.FC = () => {
                   <BookOpen className="w-5 h-5" />
                 </div>
                 <div>
-                  <h3 className="text-xl font-bold text-slate-900">About OmicsLab-bd</h3>
+                  <h3 className="text-xl font-bold text-slate-900">About OmicsLab-BD</h3>
                   <p className="text-xs text-blue-600 font-semibold">Center for Computational Biotechnology & Drug Discovery</p>
                 </div>
               </div>
 
-              <p className="text-sm text-slate-700 leading-relaxed mb-6">
-                <strong>OmicsLab-bd</strong> is a pioneering scientific training, computational biology, and research initiative established in Bangladesh. We specialize in transforming biological, pharmacological, and genomic datasets into actionable therapeutic insights through cutting-edge in silico tools.
-              </p>
+              <div className="space-y-3 mb-6 text-sm text-slate-700 leading-relaxed">
+                <p>
+                  <strong>OmicsLab-BD</strong> is a research-driven educational platform committed to advancing knowledge and practical expertise in bioinformatics, computational biology, and drug discovery.
+                </p>
+                <p>
+                  We specialize in delivering hands-on, research-oriented training in Computer-Aided Drug Design (CADD) and DFT, Network Pharmacology and System Biology, Cancer Bioinformatics, RNA-seq Data Analysis, and Artificial Intelligence in Bioinformatics Research. Through practical learning and real-world research applications, we aim to equip aspiring researchers and professionals with the skills to explore scientific challenges and contribute to innovation.
+                </p>
+                <p className="font-bold text-blue-700 tracking-wide text-xs pt-1 uppercase">
+                  Unlock. Explore. Discover.
+                </p>
+              </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-4 border-t border-blue-100 text-xs text-slate-700">
                 <div className="flex items-start gap-2.5">
@@ -100,7 +108,7 @@ export const OverviewSection: React.FC = () => {
                 </div>
                 <div className="flex items-start gap-2.5">
                   <CheckCircle2 className="w-4 h-4 text-blue-600 shrink-0 mt-0.5" />
-                  <span>Network of 750+ researchers across universities and pharmacy institutes.</span>
+                  <span>98+ trained participants and 17 active research team members across universities and institutes.</span>
                 </div>
               </div>
             </div>
@@ -119,26 +127,34 @@ export const OverviewSection: React.FC = () => {
                 </div>
               </div>
 
-              <p className="text-sm text-slate-700 leading-relaxed mb-6">
-                Our mission is to eliminate geographical, financial, and infrastructural barriers in biomedical research. We provide university students, clinical researchers, and faculties with rigorous, affordable, and practical education in bioinformatics and computer-aided drug design.
-              </p>
+              <div className="space-y-3 mb-6 text-sm text-slate-700 leading-relaxed">
+                <p>
+                  To make advanced computational research education accessible through practical, hands-on, and research-driven training. We strive to empower students, aspiring researchers, and professionals with the knowledge, technical skills, and scientific mindset needed to address complex Biomedical challenges.
+                </p>
+                <p>
+                  Beyond training, we identify promising learners from each batch through performance-based assignment evaluations and provide selected participants with opportunities to join our ongoing research projects, gain collaborative research experience, and contribute to scientific publications.
+                </p>
+                <p className="font-medium text-slate-800">
+                  We are committed to bridging the gap between theoretical knowledge and real-world Bioinformatics research, transforming learners into skilled and independent researchers.
+                </p>
+              </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-4 border-t border-green-100 text-xs text-slate-700">
                 <div className="flex items-start gap-2.5">
                   <CheckCircle2 className="w-4 h-4 text-green-600 shrink-0 mt-0.5" />
-                  <span>Cultivate world-class computational researchers ready for international Ph.D. fellowships.</span>
+                  <span>Accessible, practical, hands-on, and research-driven training programs.</span>
                 </div>
                 <div className="flex items-start gap-2.5">
                   <CheckCircle2 className="w-4 h-4 text-green-600 shrink-0 mt-0.5" />
-                  <span>Discover novel therapeutic leads against oncology and viral targets from South Asian biodiversity.</span>
+                  <span>Performance-based selection to join ongoing live research projects.</span>
                 </div>
                 <div className="flex items-start gap-2.5">
                   <CheckCircle2 className="w-4 h-4 text-green-600 shrink-0 mt-0.5" />
-                  <span>Foster interdisciplinary collaboration between pharmacists, biochemists, and computer scientists.</span>
+                  <span>Collaborative experience contributing to peer-reviewed scientific publications.</span>
                 </div>
                 <div className="flex items-start gap-2.5">
                   <CheckCircle2 className="w-4 h-4 text-green-600 shrink-0 mt-0.5" />
-                  <span>Maintain 100% data reproducibility and publication integrity in all research outputs.</span>
+                  <span>Bridging the gap from theory to skilled, independent researcher status.</span>
                 </div>
               </div>
             </div>
@@ -157,26 +173,34 @@ export const OverviewSection: React.FC = () => {
                 </div>
               </div>
 
-              <p className="text-sm text-slate-700 leading-relaxed mb-6">
-                To establish Bangladesh as a globally recognized powerhouse for computational multi-omics and AI-driven drug discovery, bridging laboratory research with clinical breakthroughs for global health solutions.
-              </p>
+              <div className="space-y-3 mb-6 text-sm text-slate-700 leading-relaxed">
+                <p>
+                  To establish OmicsLab-BD as a recognized platform for advancing Bioinformatics research and fostering a globally connected community of skilled researchers, innovators, and scientific thinkers.
+                </p>
+                <p>
+                  We aspire to create an ecosystem where knowledge transcends traditional learning, enabling individuals to transform scientific curiosity into meaningful research, innovative solutions, and valuable scientific contributions. By promoting research excellence, interdisciplinary collaboration, and continuous skill development, we aim to empower the next generation of researchers to address emerging challenges in biomedical and pharmaceutical sciences.
+                </p>
+                <p className="font-medium text-emerald-800">
+                  We envision a future where learning leads to research, research drives innovation, and innovation contributes to scientific advancement and global impact.
+                </p>
+              </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-4 border-t border-emerald-100 text-xs text-slate-700">
                 <div className="flex items-start gap-2.5">
                   <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
-                  <span>Build Bangladesh’s first dedicated Open-Source Phytochemical Chemical Space Database.</span>
+                  <span>Globally connected community of skilled bioinformaticians and researchers.</span>
                 </div>
                 <div className="flex items-start gap-2.5">
                   <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
-                  <span>Accelerate pre-clinical drug hit-to-lead pipelines from years to weeks.</span>
+                  <span>Transforming scientific curiosity into published research and innovation.</span>
                 </div>
                 <div className="flex items-start gap-2.5">
                   <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
-                  <span>Produce 100+ peer-reviewed Q1/Q2 research papers co-authored with student researchers.</span>
+                  <span>Interdisciplinary collaboration solving biomedical and pharma challenges.</span>
                 </div>
                 <div className="flex items-start gap-2.5">
                   <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
-                  <span>Establish collaborative academic exchange with premier European and North American institutions.</span>
+                  <span>Learning leads to research, research drives innovation, innovation creates global impact.</span>
                 </div>
               </div>
             </div>

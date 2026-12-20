@@ -8,7 +8,7 @@ interface ContactViewProps {
 export const ContactView: React.FC<ContactViewProps> = ({ onBack }) => {
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
-  const [track, setTrack] = useState('Data Science & AI');
+  const [track, setTrack] = useState('Bioinformatics');
   const [message, setMessage] = useState('');
   const [submitted, setSubmitted] = useState(false);
 
@@ -48,7 +48,7 @@ export const ContactView: React.FC<ContactViewProps> = ({ onBack }) => {
                 </div>
                 <div>
                   <div className="font-bold text-slate-900">Email Admissions</div>
-                  <div className="text-slate-500">admissions@statxacademy.edu</div>
+                  <div className="text-slate-500">omicslabbd@gmail.com</div>
                 </div>
               </div>
 
@@ -57,9 +57,9 @@ export const ContactView: React.FC<ContactViewProps> = ({ onBack }) => {
                   <Phone className="w-4 h-4" />
                 </div>
                 <div>
-                  <div className="font-bold text-slate-900">Telephone</div>
-                  <div className="text-slate-500">+1 (800) 412-STATX</div>
-                  <div className="text-[10px] text-slate-400">Mon-Fri, 9am - 6pm PST</div>
+                  <div className="font-bold text-slate-900">WhatsApp &amp; Phone</div>
+                  <div className="text-slate-500">+880 1641-814467</div>
+                  <div className="text-[10px] text-slate-400">Sat–Thu, 10am – 8pm BST</div>
                 </div>
               </div>
 
@@ -68,8 +68,8 @@ export const ContactView: React.FC<ContactViewProps> = ({ onBack }) => {
                   <MapPin className="w-4 h-4" />
                 </div>
                 <div>
-                  <div className="font-bold text-slate-900">Campus Location</div>
-                  <div className="text-slate-500">Silicon Valley Tech Campus, San Francisco, CA</div>
+                  <div className="font-bold text-slate-900">Academic Location</div>
+                  <div className="text-slate-500">University of Rajshahi, Rajshahi, Bangladesh</div>
                 </div>
               </div>
             </div>
@@ -110,21 +110,21 @@ export const ContactView: React.FC<ContactViewProps> = ({ onBack }) => {
                     required
                     value={name}
                     onChange={(e) => setName(e.target.value)}
-                    placeholder="e.g. Rachel Adams"
+                    placeholder="e.g. Md Shahriar Shuvo"
                     className="w-full px-3.5 py-2.5 rounded-lg border border-slate-200 text-slate-800 text-sm focus:outline-none focus:border-blue-500"
                   />
                 </div>
 
                 <div>
                   <label className="block font-semibold text-slate-700 mb-1">
-                    Work Email *
+                    Email Address *
                   </label>
                   <input
                     type="email"
                     required
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
-                    placeholder="rachel@domain.com"
+                    placeholder="researcher@university.edu"
                     className="w-full px-3.5 py-2.5 rounded-lg border border-slate-200 text-slate-800 text-sm focus:outline-none focus:border-blue-500"
                   />
                 </div>
@@ -138,11 +138,11 @@ export const ContactView: React.FC<ContactViewProps> = ({ onBack }) => {
                     onChange={(e) => setTrack(e.target.value)}
                     className="w-full px-3.5 py-2 rounded-lg border border-slate-200 text-slate-800 bg-white focus:outline-none focus:border-blue-500"
                   >
-                    <option value="Data Science & AI">Data Science & AI</option>
-                    <option value="Full-Stack Development">Full-Stack Development</option>
-                    <option value="Business Analytics">Business Analytics</option>
-                    <option value="Cloud & DevOps">Cloud & DevOps</option>
-                    <option value="Design & Product">Design & Product</option>
+                    <option value="Bioinformatics">Bioinformatics</option>
+                    <option value="CADD & DFT">CADD &amp; DFT</option>
+                    <option value="Network Pharmacology & Systems Biology">Network Pharmacology &amp; Systems Biology</option>
+                    <option value="Cancer Bioinformatics">Cancer Bioinformatics</option>
+                    <option value="AI & Vaccine Design">AI &amp; Vaccine Design</option>
                   </select>
                 </div>
 

@@ -1,0 +1,67 @@
+[
+  {
+    "id": "stu-1",
+    "name": "Md Shahriar Shuvo",
+    "email": "shuvoshahriar558@gmail.com",
+    "phone": "",
+    "courseId": "batch-01-bioinformatics-cadd",
+    "courseTitle": "Batch 01: Bioinformatics & Computational Drug Discovery",
+    "status": "Alumni",
+    "paymentMethod": "bKash",
+    "senderNumber": "",
+    "transactionId": "",
+    "joinedDate": "2026-01-15"
+  },
+  {
+    "id": "stu-2",
+    "name": "Tithipriya Debnath",
+    "email": "tithi1638@gmail.com",
+    "phone": "",
+    "courseId": "batch-01-bioinformatics-cadd",
+    "courseTitle": "Batch 01: Bioinformatics & Computational Drug Discovery",
+    "status": "Alumni",
+    "paymentMethod": "bKash",
+    "senderNumber": "",
+    "transactionId": "",
+    "joinedDate": "2026-01-15"
+  },
+  {
+    "id": "stu-3",
+    "name": "F M Al-Amin Kaisar",
+    "email": "kaisar.ru@gmail.com",
+    "phone": "",
+    "courseId": "batch-01-bioinformatics-cadd",
+    "courseTitle": "Batch 01: Bioinformatics & Computational Drug Discovery",
+    "status": "Alumni",
+    "paymentMethod": "bKash",
+    "senderNumber": "",
+    "transactionId": "",
+    "joinedDate": "2026-01-15"
+  },
+  {
+    "id": "stu-4",
+    "name": "Md Ruhul Amin Piyas",
+    "email": "ruhulaminpiyas@gmail.com",
+    "phone": "",
+    "courseId": "batch-01-bioinformatics-cadd",
+    "courseTitle": "Batch 01: Bioinformatics & Computational Drug Discovery",
+    "status": "Alumni",
+    "paymentMethod": "bKash",
+    "senderNumber": "",
+    "transactionId": "",
+    "joinedDate": "2026-01-15"
+  },
+  {
+    "id": "stu-5",
+    "name": "Marina Yesmin",
+    "email": "marina.yesmin05@gmail.com",
+    "phone": "",
+    "courseId": "advanced-cadd-quantum-computatio-mxrerxl8",
+    "courseTitle": "Batch 04: Advanced CADD & Quantum Computation",
+    "status": "Current",
+    "paymentMethod": "bKash",
+    "senderNumber": "",
+    "transactionId": "",
+    "joinedDate": "2026-06-01"
+  }
+]
